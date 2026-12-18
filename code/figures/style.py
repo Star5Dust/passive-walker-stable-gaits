@@ -85,19 +85,14 @@ def folds():
   z=np.load(P/p);k=int(z['k'])//2
   rows.append(dict(source=p+' g,x[k//2], thm4_tangencies/snapshot/code/flow.py data; '+ck+' ga,aa,system; supplement',gamma=float(z['g']),node=k-n,center=z['x'][k],gamma_radius=a,theta_radius=b,node_radius=c))
  return rows
+def starts():return json.loads((Path(__file__).resolve().parent/'fig1_start.json').read_text(encoding='utf8'))
 def flips():
- rows=[]
- for p in ['thm3_branches/paper1/runs/crit_output.txt','thm3_branches/paper1/runs/crit2_output.txt','thm3_branches/paper2/runs/crit4_output.txt']:
-  row=next(x for x in read(p).splitlines() if x.startswith('gamma* in'))
-  rows.append(dict(source=p,center=row.split('[')[1].split()[0],radius=row.split()[-1].rstrip(']')))
- p='thm3_branches/R082/cross.py'
- m=re.search(r"g=arb\('([\d.]+)'\)\+arb\(0,'([^']+)",read(p))
- rows.append(dict(source=p+' g',center=m[1],radius=m[2]))
- assert len(rows)==4,rows
- nums=[.018287271820,.018292085731] # Supplement, floating-point continuation
+ rows=[dict(source='figures/fig1_start.json (numerical)',center=c) for c in starts()['flips']]
+ assert len(rows)==4
+ nums=[.018287271820,.018292085731] # floating-point continuation
  gs=[float(r['center']) for r in rows]+nums
  gs.append(gs[-1]+(gs[-1]-gs[-2])**2/(2*gs[-2]-gs[-3]-gs[-1]))
- return np.array(gs),dict(flips=rows,numerical_track_16_32_and_geometric_limit=gs[4:],numerical_source='supplement, periods 16 and 32')
+ return np.array(gs),dict(flips=rows,numerical_track_16_32_and_geometric_limit=gs[4:],numerical_source='floating-point continuation, periods 16 and 32')
 
 
 

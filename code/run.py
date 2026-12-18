@@ -3,7 +3,7 @@ from pathlib import Path
 import ast, argparse, json, os, subprocess, sys, tempfile, time
 root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
-parser.add_argument("target",choices="thm1 join sets thm2 link sample reverse thm3 rebuild8 thm4 audit isolation AB E CD CD0685 interface archived".split())
+parser.add_argument("target",choices="thm1 join sets thm2 link fresh sample reverse thm4 audit isolation AB E CD CD0685 interface archived".split())
 if sys.argv[1:]==['R099']: sys.argv[1]='interface'  # Legacy command
 mode = parser.parse_args().target
 if not __debug__ or os.environ.get('PYTHONOPTIMIZE'):
@@ -39,8 +39,6 @@ def step(where,command,output=None,marker=None):
             assert summary['ALL_VERIFIED'] and summary['boxes_ok']==int(s.splitlines()[-1].split()[0])
             x,y,a,b=ast.literal_eval(s.split('hull x,r ')[-1])
             assert .19<x<y<.32 and .016<a<b<.109
-        if where.endswith('R102') and command.startswith('code/check'): assert 'full regular 891 ' in s
-        if where.endswith('R106') and command.startswith('code/check'): assert 'boxes 650 joints 649 ' in s
 def check_slabs(path):
     rows=path.read_text(encoding='utf-8').splitlines()
     assert len(rows)==34 and rows[-1].startswith('slabs 33 unresolved slabs 0 ')
@@ -50,10 +48,35 @@ def check_slabs(path):
         assert len(margins)==4 and min(margins)>0
     print(path.name,'33 slabs PASS')
 
+def fresh():
+    import shutil
+    import numpy as np
+    start=time.perf_counter()
+    h=root/'thm2_horseshoe'
+    status='FAILED'
+    same='unknown'
+    try:
+        with tempfile.TemporaryDirectory(dir=root) as tmp:
+            d=Path(tmp)
+            shutil.copytree(h/'code',d/'code')
+            step(d,'../isolation_long/code/grid_ext.py 4 3 cover','logs/cover.txt','bmin')
+            with np.load(d/'logs/ext_c2.npz') as new, np.load(h/'logs/ext_c2.npz') as old:
+                assert set(new.files)=={'keys','p','stats'} and len(new['keys'])==2061
+                assert all(np.isfinite(new[k]).all() for k in new.files)
+                same=set(new.files)==set(old.files) and all(
+                    new[k].dtype==old[k].dtype and np.array_equal(new[k],old[k])
+                    for k in new.files)
+            step(d,'code/link.py 4 3 link','logs/link.txt','LINK PROVED')
+            if not same:
+                sys.exit('extended model mismatch')
+        status='PASS'
+    finally:
+        print(f'fresh {status} models_equal={same} elapsed={time.perf_counter()-start:.2f}s',flush=True)
+
 def main():
     H='thm2_horseshoe'
-    T='thm3_branches/'
     R='checks/reimpl_thm1'
+    if mode=='fresh':return fresh()
     if mode=='thm1':
         step('thm1_stable_gaits','run_all.py','run.txt','ALL CHECKS PASSED')
         assert (root/'thm1_stable_gaits/logs/build.txt').read_text().startswith('1053 ')
@@ -78,17 +101,6 @@ def main():
                 print('Sample only')
             elif data['ALL_VERIFIED'] is not True or data['unresolved'] or data['mode']!=kind or (kind=='sets' and data['boxes_ok']!=24037):sys.exit(kind+' incomplete')
         if mode=='thm2':step(H,'code/reverse_incl.py','logs/reverse.txt','24037 boxes; 13134 with a successor; 7174 box parts with successor and possible predecessor; outside int R: 0 ;')
-    elif mode in ('thm3','rebuild8'):
-        if mode=='rebuild8':
-            for folder,pattern in [('R102','run-3e-5'),('R106','*.json')]:
-                if any((root/T/folder/'logs').glob(pattern)):sys.exit('Use empty output directories for rebuild8')
-            step(T+'R102','code/run.py --a0 3e-5 --workers 4 --hours 4','logs/run.txt','queue complete')
-        step(T+'R102','code/check.py --a0 3e-5','logs/check.txt','PASS: connected regular and terminal cover')
-        if mode=='rebuild8':
-            for f in ('model','run','ends'):step(T+'R106','code/'+f+'.py','logs/'+f+'.txt')
-        for f in ('check','crosscheck'):step(T+'R106','code/'+f+'.py','logs/'+f+'.txt','PASS')
-        step(T+'R082','cross.py','logs/cross.txt','dq')
-        step('thm3_branches','gamma1_bracket_check.py','logs/gamma1.txt','PASS:')
     elif mode in ('thm4','audit'):
         step('thm4_tangencies','audit.py'+(' --generate' if mode=='thm4' else ''))
         if (root/'thm4_tangencies/replay/logs/audit.txt').read_text().splitlines()[-1]!='PASS':sys.exit('audit incomplete')

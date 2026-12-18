@@ -5,7 +5,7 @@ def branches(G):
   if n==2:
    y=state(.261,.033,hi)
    for _ in range(120):y=step(*y,hi,.005)
-  else:y=np.load(P/f'thm3_branches/paper2/p{n}_crit.npy').reshape(-1,3)[0,:2]
+  else:y=np.array(starts()['start'][str(n)])
   def cycle(y,g):
    z=[y]
    for _ in range(n):z.append(step(*z[-1],g,.004))

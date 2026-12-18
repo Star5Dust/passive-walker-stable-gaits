@@ -1,0 +1,3 @@
+boxes 6400 bottom face 2/125 clearance bracket units 1e-14 1445547798642 1445547798643
+PASS minimum at gamma=.028, t=.023, u=-.00032
+wall 1.2167451998684555 CPU 1.078125

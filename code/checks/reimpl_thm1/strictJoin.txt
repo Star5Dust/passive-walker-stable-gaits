@@ -1,0 +1,34 @@
+Schur lower [0.9436143535926759, 1.85832724211023, 0.5972799167459084]
+0 0 det bounds 1.7535101554747359 1.75776025042412
+0 1 det bounds -6.079905691838689 -6.039776941170316
+1 0 det bounds -0.6359495847382048 -0.5686573562806869
+1 1 det bounds 1.1441242384889905 1.1700407766611591
+1 2 det bounds 1.1122085618690165 1.201956453281133
+1 3 det bounds -20.920316378885044 -20.67635380832581
+segments 320 inclusion, R distance, link [1.728340965942964e-05, 0.025215338470602606, 4.407497939360173e-05]
+end 0 distance <= 3.606962424846048e-10
+end 1 distance <= 4.396712324032716e-10
+end grid 0 32 1024 failed 0 kept 232 pairs 851
+end grid 0 64 928 failed 0 kept 56 pairs 137
+end grid 0 128 224 failed 0 kept 46 pairs 123
+end grid 0 256 184 failed 0 kept 13 pairs 43
+end grid 0 512 52 failed 0 kept 6 pairs 19
+end grid 0 1024 24 failed 0 kept 2 pairs 2
+end grid 0 2048 8 failed 0 kept 2 pairs 2
+end grid 0 4096 8 failed 0 kept 2 pairs 2
+end grid 0 8192 8 failed 0 kept 2 pairs 2
+end grid 0 16384 8 failed 0 kept 2 pairs 2
+localized 2468 margin 6.3289983738e-07
+end grid 1 32 1024 failed 0 kept 182 pairs 801
+end grid 1 64 728 failed 0 kept 123 pairs 383
+end grid 1 128 492 failed 0 kept 171 pairs 473
+end grid 1 256 684 failed 0 kept 255 pairs 744
+end grid 1 512 1020 failed 0 kept 367 pairs 861
+end grid 1 1024 1468 failed 0 kept 210 pairs 311
+end grid 1 2048 840 failed 0 kept 18 pairs 26
+end grid 1 4096 72 failed 0 kept 7 pairs 6
+end grid 1 8192 28 failed 0 kept 5 pairs 6
+end grid 1 16384 20 failed 0 kept 5 pairs 6
+end grid 1 32768 20 failed 0 kept 5 pairs 6
+localized 6396 margin 3.39814453125e-06
+PASS seconds 65.81126610003412

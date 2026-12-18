@@ -19,9 +19,10 @@ python -B run.py link
 python -B run.py isolation
 python -B run.py join
 python -B run.py sets
+python -B run.py fresh
 ```
 
-The first command checks the SHA-256 hash of every file. The next four take about two minutes in total, and `sets` takes about ten minutes with four worker processes. New runs rewrite the logs, including their timings, so the hash check fails afterwards: work in a copy.
+The first command checks the SHA-256 hash of every file. The next four take about two minutes in total, and `sets` takes about ten minutes with four worker processes. `link` reads stored models; `fresh` (about half a minute) rebuilds them in a temporary folder and runs `link` on the rebuilt ones. New runs rewrite the logs, including their timings, so the hash check fails afterwards: work in a copy.
 
 Do not use `python -O`, which disables assertions that the verification relies on.
 

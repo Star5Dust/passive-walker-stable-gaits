@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Rigorous verification of the hypotheses (H0)-(H5) of the horseshoe theorem (see ../result.md) for the stride map P
+"""Horseshoe checks for Lemma 5.2 and the auxiliary gap computation of Remark SM1.8 for the stride map P
 of the simplest walker (strike convention (b)).  Interval arithmetic: python-flint (Arb); enclosures by rig.py.
-usage: python verify.py SETS.json GAMMA RG MODE OUT.jsonl [--procs 12] [--sample K] [--nx0 a,b] [--ny0 a,b] [--maxdepth D] [--maxboxes B]
+usage: python -B code/verify2.py SETS.json GAMMA RG MODE OUT.jsonl [--procs 12] [--sample K] [--nx0 a,b] [--ny0 a,b] [--maxdepth D] [--maxboxes B]
   MODE = sets : covering relations + cone conditions on N0, N1
   MODE = gap  : every point of the gap G is mapped above the top side of N0 (x_0(P z) > 1)
 The h-sets are N_i = { zr_i + A_i (alpha,beta)^T : alpha in al_i, beta in be_i } in coordinates (theta, s = theta+omega);
@@ -127,7 +127,7 @@ def work(task):
         return res
     hi_ = G_['sets'][i]; mi = arb(hi_['m']); out = {}
     # det DP = -cos(2 theta_T) * (1 + grad T . f_st(x)),  f_st = (omega, sin(theta-gamma))  (stance flow is area preserving
-    # and decoupled from the swing leg; see result.md).  grad T . f_st = (dT/dxi) . (Ac^{-1} f_st).
+    # and decoupled from the swing leg).  grad T . f_st = (dT/dxi) . (Ac^{-1} f_st).
     th0 = arb(c0[0]) + arb(Ac[0][0]) * xi[0] + arb(Ac[0][1]) * xi[1]; om0 = arb(c0[1]) + arb(Ac[1][0]) * xi[0] + arb(Ac[1][1]) * xi[1]
     cc = arb_mat(2, 2, [arb(Ac[0][0]), arb(Ac[0][1]), arb(Ac[1][0]), arb(Ac[1][1])]).inv() * arb_mat(2, 1, [om0, (th0 - arb(gam, rg)).sin()])
     c2T = (2 * o['w'][0]).cos()

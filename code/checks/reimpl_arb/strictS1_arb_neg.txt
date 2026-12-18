@@ -1,0 +1,6 @@
+corner [1.090536002e-5 +/- 5.93e-15]
+Traceback (most recent call last):
+  File "strictS1_arb.py", line 160, in <module>
+    assert gap>A('.000012'),'negative control: excessive required clearance'
+           ^^^^^^^^^^^^^^^^
+AssertionError: negative control: excessive required clearance

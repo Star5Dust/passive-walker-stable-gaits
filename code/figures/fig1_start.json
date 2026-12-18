@@ -1,0 +1,19 @@
+{
+ "note": "Numerical input of fig1.py, not used in any proof: slopes of the first four computed period doublings, and starting values (theta, theta') for the curves of periods 4 and 8.",
+ "flips": [
+  "0.0150884379411194635622233646431",
+  "0.0176693748624630153755456628688",
+  "0.01816011956356921901315659688",
+  "0.01826481185048162581741305785228502086766"
+ ],
+ "start": {
+  "4": [
+   0.2441269479950563,
+   -0.2386521257203876
+  ],
+  "8": [
+   0.24549062921829268,
+   -0.23964612812868327
+  ]
+ }
+}

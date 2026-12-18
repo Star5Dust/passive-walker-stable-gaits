@@ -1,0 +1,10 @@
+Schur lower [0.9436143535926759, 1.85832724211023, 0.5972799167459084]
+0 0 det bounds 1.7535101554747359 1.75776025042412
+Traceback (most recent call last):
+  File "strictJoin.py", line 144, in <module>
+    local(0,'--negative' in sys.argv)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "strictJoin.py", line 94, in local
+    if negative and j==0: assert v<0,'negative control: reversed left index'
+                                 ^^^
+AssertionError: negative control: reversed left index

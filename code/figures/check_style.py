@@ -1,7 +1,7 @@
 from pathlib import Path
 import pymupdf as pdf
 palette=set('000000 E69F00 56B4E9 009E73 F0E442 0072B2 D55E00 CC79A7'.split())
-for i in (1,2,3,4,5,6):
+for i in (1,2,3,4,6):
  p=Path(__file__).resolve().parent/'output'/f'fig{i}.pdf'
  with pdf.open(p) as doc:
   page=doc[0]

@@ -1,10 +1,9 @@
-"""Contact conventions: elementary and floating-point checks for paper/sec2_contact.tex.
-Part A (interval, python-flint): the short-period solution at gamma=0.009 (enclosure quoted from the second
-  manuscript, Theorem 5) lies in the interior of R.
+"""Contact checks for Sections SC3 and SC4 (parts C and D).
+Part A (interval, python-flint): the supplied enclosure at gamma=0.009 lies in the interior of R.
 Part B (stored certificates): lower bound of b=-theta(T) in the Taylor models covering R x [0.004,0.028].
 Part C (floating point, NOT a proof): zeros of h within one step at P1 and Q for several slopes.
 Part D (floating point, NOT a proof): the same on a 27 x 20 grid of R, five slopes.
-Run from the project folder:  python -B checks/contact_check.py      (about 45 seconds)"""
+Run from isolation_long:  python -B contact_check.py      (about 45 seconds)"""
 import numpy as np, sys
 from flint import arb
 from scipy.integrate import solve_ivp

@@ -2,14 +2,16 @@
 
 Run from this directory in a disposable copy. Verify the untouched distribution first with `python -B verify_manifest.py`. Each short name X below means `python -B run.py X`. Stop on any nonzero exit. Proofs in the paper supply the analytical implications. Times are approximate wall seconds on the replay machine unless marked historical or CPU. They were not all measured in one run: the entries marked historical come from earlier runs, and the last section gives the later full rerun of thm2.
 
+Section 8 and Table 3 of the main text describe the proof checks. The command order below assumes the supplied models are present.
+
+**Rebuilding from scratch.** Run `python -B run.py fresh` to rebuild the extended cover in an empty temporary workspace under the distribution root and run link there on that new model. The shipped model is read only for comparison. The final line reports status, array equality (names, dtypes, shapes and values, ignoring ZIP metadata) and elapsed seconds. A mismatch or failed stage exits nonzero. Temporary files are removed. For Corollary 1.2 run `thm1`, `isolation`, `fresh`, `sets`, `join`. The fresh target repeats the extended cover only and does not replace isolation. Standalone `link` and `thm2` still use the shipped model.
+
 | Conclusion | Required computations | Seconds | What is computed |
 |---|---|---:|---|
 | Theorem 1.1, attracting gaits on [0.0165,0.028] | **thm1, link, sets** in that order | 35.10 + 6.95 + 224 historical | Build the map and check strip, cyclic cells, derivative bound and left cycle. Recompute the right interface from the stored extended map. Rebuild the h-set certificates (sets stage of thm2). |
-| Connected-set corollary from 0.004 | **thm1, link, sets**, then **isolation, join** | add 53.00 + 22.52 | Rebuild both isolation covers, fixed-point continuation and both endpoint graphs. |
-| Horseshoe and both inclusions | **thm2** | link 6.95, sets 224 and gap 24 historical, reverse 13.88 | Runs link, sets, gap and reverse. Reuses the extended map and h-set coordinates. Both summaries must report ALL_VERIFIED with zero unresolved boxes. |
-| First four period doublings | First- and second-paper checks below, then **thm3** | minutes for archived intervals, 20.73 for thm3 | Check the archived eight-cycle birth and regular covers and their join. Recompute the crossing direction and first bracket. |
-| Fresh eight-cycle cover | **rebuild8** in place of thm3 | about 1.1 CPU hours | Rebuild the birth and regular covers from supplied critical data, then run the checks. Start with empty logs in the two cover directories under thm3_branches. Keep snapshots. |
-| Two quadratic tangencies | **thm4** or **audit** | 141 historical or 13.65 | thm4 regenerates jets. audit uses stored jets. Both check sections 38 and 70, events, nontriviality, and the inclusion of the period-one saddle in L_gamma (p1_in_L_check, Lemma SM3.2). |
+| Corollary 1.2, connected set from 0.004 | **thm1, link, sets**, then **isolation, join** | add 53.00 + 22.52 | Rebuild both isolation covers, fixed-point continuation and both endpoint graphs. |
+| Theorem 5.1, horseshoe and both inclusions | **thm2** | link 6.95, sets 224 and gap 24 historical, reverse 13.88 | Runs link, sets, gap and reverse. Reuses the extended map and h-set coordinates. Both summaries must report ALL_VERIFIED with zero unresolved boxes. |
+| Theorem 7.1, two quadratic tangencies | **thm4** or **audit** | 141 historical or 13.65 | thm4 regenerates jets. audit uses stored jets. Both check sections 38 and 70, events, nontriviality, and the inclusion of the period-one saddle in L_gamma (p1_in_L_check, Lemma SM2.2). |
 | Strike angle and isolation | **isolation** | 53.00 | Fresh covers and full-orbit pruning. The two grids have minimum distances [19,7,41,7] and [85,32,141,12] in cells from the lower x, lower r, upper x and upper r sides. The 2059 and 2061 models give 0.07 < b < 0.78. |
 
 The manuscript uses the 2059 and 2061 models in `isolation_long/replay/logs`. For the angle check alone run `python -B ../contact_check_angle.py` from `isolation_long/replay`. The old integrator outputs in `isolation_long/logs` are **historical, not evidence**. Two L components of the 2057-model cover exceed the gradient limit of 0.056 (maximum 0.05914581581378756). The angle test alone cannot establish this limit.
@@ -30,53 +32,8 @@ Tested on Windows x64 with Python 3.13.5, NumPy 2.1.3, Numba 0.61.0, SciPy 1.15.
 
 * `thm1_stable_gaits/logs` contains build (1053 boxes), d4 (maximum below 0.685), d5, pair and strip. Preserve map.npz for join. Run `python -B thm1_stable_gaits/compare_logs.py` after thm1 and join to compare seven reference logs ignoring timings. The historical versions.txt records the original sources. This diagnostic exits 1 with a hash-only diff for d4, d5, grid, pair, strip and tm. All six numerical logs should say MATCH. Use verify_manifest.py on the untouched distribution to check the revised sources.
 * `thm1_join/logs/left_end.txt` ends in PASS. Its determinant rows are p and Q. In check.txt the order is the two points of O, p, Q. Both compute det(I - D(P squared)) using two independent derivative enclosures. The right graph regenerates the selected models using the stored tiling.
-* `isolation_long/replay/logs/ext_c2.npz` can replace the supplied copy in `thm2_horseshoe/logs` to rebuild the input of link. The standalone `reverse` uses the matching v2_sets.jsonl and v2_sets_summary.json. It checks 24037 boxes, 13134 with successors and 7174 relevant parts, none outside the interior. Keep the summary with its data.
-* The branch checker compares three kernel files byte for byte by SHA-256 against the birth snapshot and checks the common regular box, critical slopes and radii. It is independent of file dates. The replay checks 650 birth boxes and 891 regular boxes plus the terminal certificate. Keep the two jets in thm4_tangencies/replay/logs for audit. See its audit.txt for the two corrected sections and final PASS.
-
-## Earlier branch certificates
-
-Run each block from the indicated directory, extracting into empty subdirectories. Require a successful radius, the critical slope and normal form output, PART 1/2/3 VERIFIED for each assembled curve and zero failures in all strike tests.
-
-From `thm3_branches/paper1` for the first two flips and the period-two curve (used only in Theorem 7.1), run
-
-```text
-python -B crit.py
-python -B pdrun3.py
-python -B crit_n.py p2_crit.npy 0.017669374862463
-python -B -m zipfile -e runs5/p2_branch_intervals.zip check2
-python -B p1final.py 4 1000 check2/result.json check2
-python -B assemble.py check2
-python -B part3.py check2/c10.jsonl
-python -B strike_p1.py
-python -B -m zipfile -e runs/stable_runs.zip stable
-```
-
-Run `python -B strike_d.py FILE 20` on each check2/c*.jsonl and `python -B strike_a.py FILE 40` on each extracted stable_*.jsonl. To regenerate the period-two sweep, pass each row of jobs5.txt to `python -B branch2.py` with fresh outputs (7331 CPU seconds historically). For stable pieces use `python -B sweep.py LO HI OUTPUT.jsonl stable` with endpoints from the file names.
-
-The unstable parents and short-period checks are included for reference. No theorem of the paper uses them (Remark SM2.12).
-
-On 2026-12-18 the critical gaits at gamma_3 (326 s) and gamma_4 (2857 s) and parts 1 and 3 of the period-four curve (45 s and 452 s) were recomputed. For part 2 only the archived 1958 intervals were checked. In `thm3_branches/logs/recomputed_20261218/`, `run1_20261218.txt` contains command tails only. Its crit_n_hp.py attempt timed out at 900 s (exit 124). Use `crit_n_hp_gamma4.txt` for the successful 2857 s run and `crit_gamma3.txt`, `part1.txt`, `part2_assemble.txt` and `part3.txt` for the other full outputs.
-
-From `thm3_branches/paper2` for the next two flips, the four-cycle, unstable parents and short-period checks, run
-
-```text
-python -B crit_n.py p4_crit.npy 0.018160119563569
-python -B crit_n_hp.py p8_crit.npy 0.018264811850481626 320 40
-python -B strike8.py
-python -B -m zipfile -e runs4/p4_branch_intervals.zip check4
-python -B p1final_4.py 8 200 check4/result.json check4
-python -B assemble4.py check4
-python -B part3_4.py check4/c08.jsonl
-python -B -m zipfile -e runsU_unstable_intervals.zip checkU
-python -B assembleU.py checkU/u1a.jsonl checkU/u1b.jsonl checkU/u1c.jsonl
-python -B assembleU.py checkU/u2a.jsonl checkU/u2a2.jsonl checkU/u2b.jsonl checkU/u2b2.jsonl checkU/u2b3.jsonl checkU/u2c.jsonl
-python -B assembleE.py runsE2
-python -B short_b.py point
-```
-
-Check all eight strikes. Run `python -B strike_4.py FILE 20` on each check4/c*.jsonl. Apply strike_a.py with group size 40 to checkU/u1*.jsonl and strike_d.py with 20 to checkU/u2*.jsonl. Check both unstable sweeps, the 6561 short intervals with zero unresolved and the point Krawczyk inclusion. The four-cycle rebuild uses branch4.py and jobs4_actual.txt including the c05 restart and BASES=qr where indicated (10594 CPU seconds historically).
-
-The nine u1_start_* and u2_start_* arrays in jobsU_actual.txt and eight sh_* arrays in jobsE_actual.txt are missing. U and E support assembly from archived intervals only (historical sweeps 9101 and 9763 seconds). The eight e*.jsonl files are already unpacked. The bracket2_check.py input u2_start_0.0176693749.npy is also missing. Its historical output is in runsU/bracket2_check_output.txt.
+* The standalone `reverse` uses the matching v2_sets.jsonl and v2_sets_summary.json. It checks 24037 boxes, 13134 with successors and 7174 relevant parts, none outside the interior. Keep the summary with its data.
+* Keep the two jets in thm4_tangencies/replay/logs for audit. See its audit.txt for the two corrected sections and final PASS.
 
 ## Independent checks
 
@@ -87,7 +44,18 @@ The nine u1_start_* and u2_start_* arrays in jobsU_actual.txt and eight sh_* arr
 | `interface` | 70.65 s | Rebuild 3432 models, graph and covering, dominance and injectivity checks at 0.028 plus or minus 1e-16 only. |
 | `archived` | under 1 s | Check both saved slab logs and the independent C++ isolation logs, including all eight positive B margins. |
 
-`checks/reimpl_thm1` also holds four programs that are not part of any proof, with their logs. They are the sources of the sampled and floating-point numbers quoted beside the rigorous margins in Table SM4.2, and of the comparison with a second integrator.
+For the additional independent checks in Section 8 and Section SM3.9 (Table SM3.2), run these commands with assertions enabled. All should print PASS. The first two run from `checks/reimpl_thm1`, the other two from the top directory.
+
+| Command | Archived log | Check |
+|---|---|---|
+| `python -B strictS0.py` | `logs/S0.txt` | (S0), about 2 s. The strip stays inside R throughout J. The minimum clearance exceeds 0.01445547 at the lower side. |
+| `python -B strictE_alt.py` | `logs/E_alt.txt` | Left-end alternation, about 50 s. For each of the two clusters (51 and 49 cells), the x-ranges of the cluster and its image are separated by more than 0.0142. |
+| `python -B checks/reimpl_thm1/strictJoin.py` | `checks/reimpl_thm1/strictJoin.txt` | Lemma 6.1 as used in Corollary 1.2, about 75 s: the curve of fixed points, its two ends, the attracting left end, the fixed points of the second iterate at both end slopes and the signs of their determinants. It uses maps.py and rj.py of this folder. It does not repeat (J1) or Lemma 4.6. |
+| `python -B checks/reimpl_arb/strictS1_arb.py` | `checks/reimpl_arb/strictS1_arb.txt` | Edge inequalities of (S1) with an integration written in Arb, about 41 s, three worker processes. It covers only slopes from 0.0165 to 0.01665 and t from -0.0045 to -0.0039, not the whole of (S1). |
+
+With `--negative` each of these two programs tests a deliberately false inequality and must stop with an AssertionError (archived output in the files ending in `_neg.txt`).
+
+`checks/reimpl_thm1` also holds four programs that are not part of any proof, with their logs. They are the sources of the sampled and floating-point numbers quoted beside the rigorous margins in Table SM3.2, and of the comparison with a second integrator.
 
 | Program | Log | Content |
 |---|---|---|
@@ -100,10 +68,10 @@ The four logs are unedited and have Chinese labels. soundness.log is encoded in 
 
 To rebuild the C++ check from checks/reimpl_isolation on Windows, run `code\build.cmd` with VS 2022 Build Tools x64, C++17 and /fp:strict, then `code\proof.exe` and `code\proof.exe i` for each integer i from 0 through 7 (about 221 s historically). See [figure instructions](figures/README.md) for numerical illustrations.
 
-## Full rerun on the final code, 2026-12-18
+## Archived full horseshoe rerun, 2026-12-18
 
-`run.py thm2` was run in full on this version with 4 worker processes: link 7 s, sets 498 s, gap 53 s, reverse 13 s. Apart from timings and the order of the lines in v2_sets.jsonl, the results agree with the earlier ones: 24037 and 2927 boxes, none unresolved. The logs in `thm2_horseshoe/logs` are from this run.
+`run.py thm2` was run in full on the supplied horseshoe code with 4 worker processes: link 7 s, sets 498 s, gap 53 s, reverse 13 s. Apart from timings and the order of the lines in v2_sets.jsonl, the results agree with the earlier ones: 24037 and 2927 boxes, none unresolved. The logs in `thm2_horseshoe/logs` are from this run.
 
 `p1_in_L_check` assumes the enclosure (C1) of the periodic point and the uniqueness of the fixed point in L_gamma proved in the paper; it checks only the inclusion.
 
-`historical_logs` holds the sources of some exploratory numbers quoted in the supplementary materials. They are not used in any proof. In its folder contact, `contact_check.txt` is the output of `isolation_long/contact_check.py`, to be run from `isolation_long` (about 45 s, floating point except part A); parts A, C and D are quoted, part B used superseded models. `feas.txt` is a record of an exploratory sampling near slope 0.0225; the program that wrote it is not included.
+`historical_logs` holds the sources of some exploratory numbers quoted in the supplementary materials. They are not used in any proof. In its folder contact, `contact_check.txt` is the output of `isolation_long/contact_check.py`, to be run from `isolation_long` (about 45 s, floating point except part A); parts C and D supply items 4 and 5 of Section SC4, part B used superseded models.

@@ -1,13 +1,13 @@
-"""Inclusion check for Theorem 8.1 (n = 1): the period-one saddle of the tangency
-certificate lies in the inner block L_gamma of Lemma 3.4, hence it is the gait p_gamma.
+"""Inclusion check for Theorem 7.1 (n = 1): the period-one saddle of the tangency
+certificate lies in the inner block L_gamma of Section 3 (see Lemma SM2.2), hence it is the gait p_gamma.
 
 Input (read only):
   thm4_tangencies/snapshot/snapshot/logs/fold1.npz   fields x (row 0 = x_0) and g
 What is checked, in ball arithmetic (python-flint / Arb, 106 bits), for ALL
-  gamma in [g - 3e-14, g + 3e-14]                    (cl(I_1), Proposition SM3.1)
-  (theta, theta') with max-norm distance <= 5e-11 from x_0   (item (C1) of Proposition SM3.1):
+  gamma in [g - 3e-14, g + 3e-14]                    (cl(I_1), Proposition SM2.1)
+  (theta, theta') with max-norm distance <= 5e-11 from x_0   (item (C1) of Proposition SM2.1):
   1. theta > 0, theta' < 0, 0.0165 < gamma < 0.028, |s_hat| < 1, where s = (gamma/0.018)^(1/3);
-  2. (x, r) of (2.4) of the main text lies in the interior of R = [0.19,0.32] x [0.016,0.109];
+  2. (x, r) of (2.3) of the main text lies in the interior of R = [0.19,0.32] x [0.016,0.109];
   3. t = x - xbar(gamma) satisfies |t| < d = 0.0016 (so t is in int I and clip_I is the identity);
   4. u = r - rbar(gamma) + eta(t, gamma) satisfies |u| < e = 0.00032.
 Items 3 and 4 say that the point lies in the interior of L_gamma = Phi_gamma^{-1}([-d,d] x [-e,e]).
@@ -67,7 +67,7 @@ shat = (s - arb('1.065')) / arb('0.095')
 assert abs(shat) < 1
 print('s     =', s, ' s_hat =', shat)
 
-# 2. coordinates (x, r) of (2.4)
+# 2. coordinates (x, r) of (2.3)
 x = theta / s
 r = (dtheta * dtheta / 2 + (theta - gamma).cos() - 1) / (theta * theta)
 assert arb('0.19') < x and x < arb('0.32') and arb('0.016') < r and r < arb('0.109')

@@ -1,0 +1,3 @@
+side 1 gamma [.0165,.01665] t [-.0045,-.0039] boxes 960 floor units 1e-12, z index, t index (4057488, 0, 0)
+side -1 gamma [.0165,.01665] t [-.0045,-.0039] boxes 960 floor units 1e-12, z index, t index (12501371, 0, 0)
+PASS seconds 40.551188400015235

@@ -9,7 +9,7 @@ line=next(x for x in read(p).splitlines() if x.startswith('start '))
 x0=float(line.split('[[')[1].split()[0])
 startg=float(re.search(r"arb\('(\.004)'\)",read('thm1_join/check.py'))[1])
 a,b=.0165,.028
-D.update(start=dict(source=p+' start; thm1_join/check.py arb(.004)',raw=line,gamma=startg,x=x0),fixed_branch=[startg,a],main=dict(source='main text J=[a,b]',interval=[a,b]),horse=horse(),tangencies=folds(),numerical='numerical iteration; thm3_branches/paper2/p4_crit.npy,p8_crit.npy')
+D.update(start=dict(source=p+' start; thm1_join/check.py arb(.004)',raw=line,gamma=startg,x=x0),fixed_branch=[startg,a],main=dict(source='main text J=[a,b]',interval=[a,b]),horse=horse(),tangencies=folds(),numerical='numerical iteration and continuation; figures/fig1_start.json')
 assert b==D['horse']['gamma']
 @njit(cache=True)
 def sample(slopes):
@@ -77,8 +77,8 @@ for j,g in enumerate(G[4:]):
 zoom.set(xlim=(4,16),ylim=(0,1.18),xticks=[5,10,15],yticks=[])
 zoom.spines.left.set_visible(False)
 zoom.text(.5,1.09,r'$10^6(\gamma-0.01828)$',transform=zoom.transAxes,ha='center',fontsize=8)
-proved=[key(black,r'$p_\gamma$','-','o'),key(blue,'period 2'),key(green,'period 4','-','^'),key(red,'period 8','-','s')]
-numerical=[key(gray,'iterates','','.'),key(gray,'estimates','--')]
-for x,items,title in [(.325,proved,'Proved'),(.81,numerical,'Numerical')]:
+proved=[key(black,r'$p_\gamma$','-','o')]
+numerical=[key(blue,'period 2'),key(green,'period 4','-','^'),key(red,'period 8','-','s'),key(gray,'iterates','','.'),key(gray,'estimates','--')]
+for x,items,title in [(.15,proved,'Proved'),(.62,numerical,'Numerical')]:
  f.legend(handles=items,title=title,title_fontproperties={'weight':'bold','size':8},ncol=len(items),loc='upper center',bbox_to_anchor=(x,1.01),handlelength=1.35,columnspacing=.85,handletextpad=.4,labelspacing=.12)
 save(1,f,D)

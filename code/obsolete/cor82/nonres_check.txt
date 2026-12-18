@@ -1,4 +1,0 @@
-P1 : 408/113 < rho < 65/18 ; any resonance u^m s^l = 1 has m+l >= 604
-P2 : 424/73 < rho < 273/47 ; any resonance u^m s^l = 1 has m+l >= 817
-non-resonance of the signed multipliers holds for 2 <= i+j <= 604 (P1) and 817 (P2)
-PASS

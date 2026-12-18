@@ -2,7 +2,7 @@ Contents of the code archive
 Stable gaits of every period 2^j in the simplest passive walker: a verifiable criterion and a computer-assisted proof
 Yuteng Yi
 
-2092 files. The complete list, with SHA-256 hashes, is in MANIFEST.txt.
+220 files. The complete list, with SHA-256 hashes, is in MANIFEST.txt.
 
 README_en.md
     For each computer-assisted statement: commands, running time, and what is recomputed or read from storage. Start here.
@@ -22,27 +22,11 @@ isolation_long/  (40 files)
     Cell covers for slopes from 0.004 to 0.028: strike events and isolation from the boundary. Group isolation (folder replay). The folder logs is historical.
 thm2_horseshoe/  (25 files)
     Theorem 5.1 and the right end of Theorem 1.1. Groups link, sets, reverse; thm2 runs all of them.
-thm3_branches/  (1852 files)
-    Theorem 7.1 (period doublings and stable curves). Groups thm3 and rebuild8.
-thm3_branches/paper1/  (56 files)
-    Programs and stored certificates of the first two period doublings and the period-two curve (from the earlier manuscript quoted in Theorem 7.1).
-thm3_branches/paper2/  (103 files)
-    Programs and stored certificates of the critical gaits at gamma_3 and gamma_4 and of the period-four curve, and stored records that no theorem uses.
-thm3_branches/R082/  (6 files)
-    Direction of the crossing at gamma_4.
-thm3_branches/R102/  (1002 files)
-    Period-eight curve, regular part and end box.
-thm3_branches/R106/  (677 files)
-    Period-eight curve, part near gamma_3.
-thm3_branches/logs/  (7 files)
-    Logs, including the recomputations of 2026-12-18.
 thm4_tangencies/  (27 files)
-    Theorem 8.1 (two homoclinic tangencies). Groups thm4 (from scratch) and audit (stored jets).
-checks/  (41 files)
-    Separately written programs that verify part of the inequalities again, with their logs. Groups AB, E, CD, CD0685, interface, archived.
-figures/  (31 files)
-    Scripts and data for the figures and for Table 3. Not part of any proof.
-historical_logs/  (21 files)
-    Sources of a few exploratory numbers quoted in the supplement. Not used in any proof.
-obsolete/  (19 files)
-    Superseded programs and logs kept for reference. Not used in any proof.
+    Theorem 7.1 (two homoclinic tangencies). Groups thm4 (from scratch) and audit (stored jets).
+checks/  (51 files)
+    Separately written programs that verify part of the inequalities again, with their logs. Groups AB, E, CD, CD0685, interface, archived; strictS0.py and strictE_alt.py in reimpl_thm1 are run directly in that folder.
+figures/  (27 files)
+    Scripts and data for the figures. Not part of any proof.
+historical_logs/  (14 files)
+    Sources of a few exploratory numbers and of one stopped run quoted in the supplement. Not used in any proof.
