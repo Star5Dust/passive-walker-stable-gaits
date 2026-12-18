@@ -1,0 +1,1 @@
+PASS logs/check.txt

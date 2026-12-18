@@ -1,0 +1,81 @@
+{
+  "flips": [
+    {
+      "source": "thm3_branches/paper1/runs/crit_output.txt",
+      "center": "0.0150884379411194635622233646431",
+      "radius": "3.09e-32"
+    },
+    {
+      "source": "thm3_branches/paper1/runs/crit2_output.txt",
+      "center": "0.0176693748624630153755456628688",
+      "radius": "6.93e-32"
+    },
+    {
+      "source": "thm3_branches/paper2/runs/crit4_output.txt",
+      "center": "0.01816011956356921901315659688",
+      "radius": "7.59e-30"
+    },
+    {
+      "source": "thm3_branches/R082/cross.py g",
+      "center": "0.01826481185048162581741305785228502086766",
+      "radius": "1e-39"
+    }
+  ],
+  "numerical_track_16_32_and_geometric_limit": [
+    0.01828727182,
+    0.018292085731,
+    0.01829339898399028
+  ],
+  "numerical_source": "supplement, periods 16 and 32",
+  "start": {
+    "source": "thm1_join/logs/check.txt start; thm1_join/check.py arb(.004)",
+    "raw": "start [[0.25324059 +/- 6.47e-9], [0.044313422 +/- 6.04e-10]] [4.487125574965964911215257246e-9 +/- 1.03e-37]",
+    "gamma": 0.004,
+    "x": 0.25324059
+  },
+  "fixed_branch": [
+    0.004,
+    0.0165
+  ],
+  "main": {
+    "source": "main text J=[a,b]",
+    "interval": [
+      0.0165,
+      0.028
+    ]
+  },
+  "horse": {
+    "source": "thm2_horseshoe/reference/v2_sets_summary.json",
+    "gamma": 0.028,
+    "radius": 5e-06
+  },
+  "tangencies": [
+    {
+      "source": "thm4_tangencies/snapshot/snapshot/logs/fold1.npz g,x[k//2], thm4_tangencies/snapshot/code/flow.py data; thm4_tangencies/snapshot/code/check.py ga,aa,system; supplement",
+      "gamma": 0.01861182121778378,
+      "node": 38,
+      "center": [
+        0.24566500535956598,
+        -0.24010257452519124
+      ],
+      "gamma_radius": "3e-14",
+      "theta_radius": "2e-12",
+      "node_radius": "4e-12"
+    },
+    {
+      "source": "thm4_tangencies/snapshot/snapshot/logs/fold2.npz g,x[k//2], thm4_tangencies/snapshot/code/flow.py data; thm4_tangencies/snapshot/code/check.py ga,aa,system; supplement",
+      "gamma": 0.018407836821769823,
+      "node": 70,
+      "center": [
+        0.24441617774414445,
+        -0.23902859842218993
+      ],
+      "gamma_radius": "3e-14",
+      "theta_radius": "2e-12",
+      "node_radius": "4e-12"
+    }
+  ],
+  "numerical": "numerical iteration; thm3_branches/paper2/p4_crit.npy,p8_crit.npy",
+  "sampled_slopes_with_returns": 1027,
+  "seconds": 5.06
+}

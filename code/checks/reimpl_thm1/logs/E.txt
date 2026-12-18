@@ -1,0 +1,18 @@
+level 6 cells 4096 W SCC cells 66 components 1 failed boxes 0
+level 7 cells 264 W SCC cells 119 components 1 failed boxes 0
+level 8 cells 476 W SCC cells 181 components 1 failed boxes 0
+level 9 cells 724 W SCC cells 175 components 5 failed boxes 0
+level 10 cells 700 W SCC cells 159 components 3 failed boxes 0
+level 11 cells 636 W SCC cells 164 components 5 failed boxes 0
+level 12 cells 656 W SCC cells 158 components 2 failed boxes 0
+level 13 cells 632 W SCC cells 167 components 6 failed boxes 0
+level 14 cells 668 W SCC cells 149 components 2 failed boxes 0
+component 19 cells 100 x 0.24355834960937103 0.257967529296879 r 0.03497009277343466 0.05103961181640909
+  clusters [(array([0.25792389, 0.03499847]), array([4.36401368e-05, 2.83813477e-05])), (array([0.24361786, 0.05096014]), array([5.95092774e-05, 7.94677735e-05]))]
+  period-two point [0.25792274 0.03499601] multipliers [-0.03632505+0.28829155j -0.03632505-0.28829155j]
+  eigenbasis infinity norm bound for DP^2 on both clusters 0.5706569712439643
+  existence: P^2(y)-y bound [1.82677937e-10 3.00257469e-10] ρ 4.365077063513073e-09 ball in cluster 1 True image in cluster 2 True
+  point 1 [0.25792274 0.03499601] u(P) (np.float64(0.006453701260232428), np.float64(0.006453802363930201)) point 2 [0.24362133 0.05095998] u(P) (np.float64(-0.002639502232538981), np.float64(-0.0026394681575351935))  -e= -0.00032
+component 46 cells 49 x 0.2512945556640585 0.2514215087890665 r 0.041191284179684665 0.04132751464844034
+  inside L: max|t| 6.527654582240869e-05 max|u| 3.54638001407058e-05 -> only a fixed point by the cone argument in B
+E result PASS {'C': True, 'F': True} CPU 58

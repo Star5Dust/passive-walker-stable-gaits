@@ -1,0 +1,6 @@
+  K/X radius ratio ['0.666', '0.666', '0.666'] ok True
+X = ['[0.237165864 +/- 8.76e-10]', '[-0.23192708 +/- 3.97e-9]', '[3.912409213 +/- 9.38e-10]']
+(x,r) = [0.25153297 +/- 2.35e-9] [0.04154969 +/- 8.16e-9]
+tau = 1.82: theta = [0.02021220 +/- 6.44e-9]  h = [-0.0123242 +/- 4.44e-8]
+route 1 pieces {'h!=0': 465, "theta>0,h'<0": 2, 'start': 1, 'final': 44}  covered up to [3.912409213 +/- 9.38e-10]
+PASS: on 0.0150884379 .. 0.0150884381 the two rules agree: route 2 on the whole projected initial box, route 1 for the period-one solutions (h(T)=0)

@@ -1,0 +1,12 @@
+{
+ "gamma": 0.028,
+ "rg": 0.0,
+ "mode": "gap",
+ "boxes_ok": 2927,
+ "evaluations": 2927,
+ "unresolved": 0,
+ "seconds": 24.699402332305908,
+ "sample": 0,
+ "gap_min_margin": 0.059833998445005365,
+ "ALL_VERIFIED": true
+}

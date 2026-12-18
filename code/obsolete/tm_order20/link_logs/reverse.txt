@@ -1,0 +1,1 @@
+24037 boxes; 13134 with a successor; 7174 box parts with successor and possible predecessor; outside int R: 0 ; hull x,r [0.2203879530052092, 0.270563647360696, 0.024021737082227896, 0.10711096240674503]

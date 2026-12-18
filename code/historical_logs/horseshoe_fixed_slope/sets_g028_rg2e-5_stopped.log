@@ -1,0 +1,5 @@
+depth 0: boxes 20480, failed 4639  {'cone': 1638, 'det': 560, 'rate': 2427, 'cover': 2, 'sign a': 12}  [167s]
+depth 1: boxes 9278, failed 1751  {'cone': 829, 'det': 282, 'rate': 640}  [236s]
+depth 2: boxes 3502, failed 1410  {'cone': 823, 'det': 456, 'rate': 131}  [265s]
+depth 3: boxes 2820, failed 1010  {'cone': 845, 'det': 164, 'rate': 1}  [289s]
+depth 4: boxes 2020, failed 1349  {'cone': 1106, 'det': 242, 'rate': 1}  [307s]

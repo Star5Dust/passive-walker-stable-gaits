@@ -1,0 +1,5 @@
+crit4_output.txt max coordinate radius 4.95E-25 slope radius 7.59E-30 allowed 1e-23 1e-23
+crit8_hp_output.txt max coordinate radius 4.55E-30 slope radius 1.43E-42 allowed 1e-26 1e-39
+first regular box identical incl. uniqueness/root faces
+kernel matches snapshot by SHA-256, 991 files
+PASS

@@ -1,0 +1,64 @@
+gamma 0.01650 P1 (0.25136,0.04126) mu_u -1.2785 mu_s -0.2251 | tip (0.23783,0.06093) Y (0.24137,0.05032) E (0.3200,0.1040) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 24610 ; W-side 19374 ; Inv(clW) 2822 (del iters 9) | clearance ray 0.00142 ext 0.05204 | Inv(clW): dist to ray 0.00194, cells within 2 cells of leaf arc 0, min dist to arc 0.001892
+   det on Inv(clW) cell centers: phys max 0.4621 min 0.1876 ; (x,r) max 0.4258 min 0.2032 | theta_down on Inv(clW): min 0.01306 max 0.03285 nan 0 ; on Q-side Inv(R): min -0.05740 max 0.00872 | time 26.1
+   D5 float at a'=0.0165: recurrent W-side cells by level [(1536, 1476), (3072, 1428), (6144, 1514), (12288, 1887)] ; max dist of remaining cell centers to {P1,P2a,P2b} 0.000455 ; nearest-point counts [633, 530, 724]
+gamma 0.01860 P1 (0.25110,0.04084) mu_u -1.6403 mu_s -0.1670 | tip (0.23558,0.06202) Y (0.23890,0.05160) E (0.3200,0.1068) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 21901 ; W-side 18378 ; Inv(clW) 6304 (del iters 8) | clearance ray 0.00298 ext 0.04404 | Inv(clW): dist to ray 0.00333, cells within 2 cells of leaf arc 35, min dist to arc 0.000005
+   det on Inv(clW) cell centers: phys max 0.6078 min 0.1345 ; (x,r) max 0.5401 min 0.1529 | theta_down on Inv(clW): min 0.00404 max 0.03935 nan 0 ; on Q-side Inv(R): min -0.05878 max 0.00562 | time 19.0
+gamma 0.02200 P1 (0.25071,0.04020) mu_u -2.1786 mu_s -0.1163 | tip (0.23247,0.06339) Y (0.23361,0.05709) E (0.3068,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 15436 ; W-side 13226 ; Inv(clW) 1541 (del iters 6) | clearance ray 0.00552 ext 0.02456 | Inv(clW): dist to ray 0.00627, cells within 2 cells of leaf arc 29, min dist to arc 0.000004
+   det on Inv(clW) cell centers: phys max 0.6747 min 0.1070 ; (x,r) max 0.5899 min 0.1242 | theta_down on Inv(clW): min 0.00055 max 0.04607 nan 0 ; on Q-side Inv(R): min -0.06059 max 0.00176 | time 18.0
+gamma 0.02800 P1 (0.25008,0.03914) mu_u -3.0783 mu_s -0.0719 | tip (0.22782,0.06531) Y (0.23166,0.05352) E (0.2830,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 3931 ; W-side 2948 ; Inv(clW) 584 (del iters 6) | clearance ray 0.01710 ext 0.00706 | Inv(clW): dist to ray 0.01896, cells within 2 cells of leaf arc 26, min dist to arc 0.000006
+   det on Inv(clW) cell centers: phys max 0.7584 min 0.0799 ; (x,r) max 0.6524 min 0.0944 | theta_down on Inv(clW): min -0.00407 max 0.05636 nan 0 ; on Q-side Inv(R): min -0.06267 max -0.00298 | time 18.6
+gamma 0.01600 P1 (0.25142,0.04136) mu_u -1.1851 mu_s -0.2457 | tip (0.23843,0.06065) Y (0.24203,0.04996) E (0.3200,0.1037) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 25694 ; W-side 19810 ; Inv(clW) 2317 (del iters 11) | clearance ray 0.00105 ext 0.05178 | Inv(clW): dist to ray 0.00172, cells within 2 cells of leaf arc 0, min dist to arc 0.001715
+   det on Inv(clW) cell centers: phys max 0.4309 min 0.2008 ; (x,r) max 0.4020 min 0.2152 | theta_down on Inv(clW): min 0.01488 max 0.03129 nan 0 ; on Q-side Inv(R): min -0.05706 max 0.00985 | time 21.0
+gamma 0.01700 P1 (0.25130,0.04116) mu_u -1.3683 mu_s -0.2078 | tip (0.23726,0.06120) Y (0.24062,0.05084) E (0.3200,0.1048) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 23712 ; W-side 19043 ; Inv(clW) 3452 (del iters 9) | clearance ray 0.00180 ext 0.05156 | Inv(clW): dist to ray 0.00226, cells within 2 cells of leaf arc 0, min dist to arc 0.001816
+   det on Inv(clW) cell centers: phys max 0.4981 min 0.1736 ; (x,r) max 0.4536 min 0.1904 | theta_down on Inv(clW): min 0.01085 max 0.03446 nan 0 ; on Q-side Inv(R): min -0.05776 max 0.00801 | time 20.3
+gamma 0.01750 P1 (0.25123,0.04106) mu_u -1.4554 mu_s -0.1931 | tip (0.23671,0.06147) Y (0.24027,0.05078) E (0.3200,0.1047) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 23098 ; W-side 18848 ; Inv(clW) 4341 (del iters 10) | clearance ray 0.00218 ext 0.05259 | Inv(clW): dist to ray 0.00260, cells within 2 cells of leaf arc 0, min dist to arc 0.001336
+   det on Inv(clW) cell centers: phys max 0.5367 min 0.1597 ; (x,r) max 0.4837 min 0.1773 | theta_down on Inv(clW): min 0.00845 max 0.03608 nan 0 ; on Q-side Inv(R): min -0.05815 max 0.00714 | time 20.5
+gamma 0.01800 P1 (0.25117,0.04096) mu_u -1.5404 mu_s -0.1803 | tip (0.23619,0.06175) Y (0.23936,0.05157) E (0.3200,0.1067) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 22399 ; W-side 18531 ; Inv(clW) 5923 (del iters 9) | clearance ray 0.00255 ext 0.04323 | Inv(clW): dist to ray 0.00293, cells within 2 cells of leaf arc 18, min dist to arc 0.000063
+   det on Inv(clW) cell centers: phys max 0.5847 min 0.1457 ; (x,r) max 0.5224 min 0.1640 | theta_down on Inv(clW): min 0.00536 max 0.03771 nan 0 ; on Q-side Inv(R): min -0.05849 max 0.00638 | time 19.6
+gamma 0.01830 P1 (0.25114,0.04090) mu_u -1.5906 mu_s -0.1734 | tip (0.23588,0.06175) Y (0.23894,0.05188) E (0.3200,0.1068) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 22166 ; W-side 18475 ; Inv(clW) 6252 (del iters 7) | clearance ray 0.00275 ext 0.04365 | Inv(clW): dist to ray 0.00313, cells within 2 cells of leaf arc 30, min dist to arc 0.000002
+   det on Inv(clW) cell centers: phys max 0.6002 min 0.1387 ; (x,r) max 0.5344 min 0.1572 | theta_down on Inv(clW): min 0.00443 max 0.03862 nan 0 ; on Q-side Inv(R): min -0.05857 max 0.00586 | time 21.4
+gamma 0.01850 P1 (0.25111,0.04086) mu_u -1.6238 mu_s -0.1691 | tip (0.23568,0.06202) Y (0.23880,0.05188) E (0.3200,0.1061) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 21993 ; W-side 18456 ; Inv(clW) 6230 (del iters 7) | clearance ray 0.00291 ext 0.04689 | Inv(clW): dist to ray 0.00326, cells within 2 cells of leaf arc 35, min dist to arc 0.000001
+   det on Inv(clW) cell centers: phys max 0.6056 min 0.1356 ; (x,r) max 0.5385 min 0.1540 | theta_down on Inv(clW): min 0.00415 max 0.03913 nan 0 ; on Q-side Inv(R): min -0.05865 max 0.00565 | time 19.7
+gamma 0.01870 P1 (0.25109,0.04082) mu_u -1.6567 mu_s -0.1649 | tip (0.23548,0.06202) Y (0.23861,0.05194) E (0.3200,0.1071) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 21798 ; W-side 18360 ; Inv(clW) 6176 (del iters 6) | clearance ray 0.00306 ext 0.04250 | Inv(clW): dist to ray 0.00341, cells within 2 cells of leaf arc 36, min dist to arc 0.000001
+   det on Inv(clW) cell centers: phys max 0.6110 min 0.1334 ; (x,r) max 0.5426 min 0.1518 | theta_down on Inv(clW): min 0.00385 max 0.03957 nan 0 ; on Q-side Inv(R): min -0.05890 max 0.00530 | time 19.3
+gamma 0.01900 P1 (0.25106,0.04076) mu_u -1.7058 mu_s -0.1591 | tip (0.23519,0.06230) Y (0.23836,0.05199) E (0.3200,0.1079) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 21483 ; W-side 18224 ; Inv(clW) 5998 (del iters 8) | clearance ray 0.00327 ext 0.03929 | Inv(clW): dist to ray 0.00360, cells within 2 cells of leaf arc 31, min dist to arc 0.000001
+   det on Inv(clW) cell centers: phys max 0.6167 min 0.1301 ; (x,r) max 0.5467 min 0.1484 | theta_down on Inv(clW): min 0.00359 max 0.04023 nan 0 ; on Q-side Inv(R): min -0.05897 max 0.00505 | time 19.1
+gamma 0.01950 P1 (0.25100,0.04067) mu_u -1.7866 mu_s -0.1501 | tip (0.23471,0.06230) Y (0.23773,0.05242) E (0.3200,0.1084) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 20461 ; W-side 17437 ; Inv(clW) 4430 (del iters 7) | clearance ray 0.00365 ext 0.03802 | Inv(clW): dist to ray 0.00392, cells within 2 cells of leaf arc 30, min dist to arc 0.000008
+   det on Inv(clW) cell centers: phys max 0.6279 min 0.1246 ; (x,r) max 0.5551 min 0.1427 | theta_down on Inv(clW): min 0.00300 max 0.04133 nan 0 ; on Q-side Inv(R): min -0.05929 max 0.00442 | time 19.1
+gamma 0.02000 P1 (0.25094,0.04057) mu_u -1.8665 mu_s -0.1421 | tip (0.23424,0.06257) Y (0.23736,0.05245) E (0.3184,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 17768 ; W-side 14953 ; Inv(clW) 3204 (del iters 7) | clearance ray 0.00400 ext 0.03461 | Inv(clW): dist to ray 0.00528, cells within 2 cells of leaf arc 32, min dist to arc 0.000003
+   det on Inv(clW) cell centers: phys max 0.6381 min 0.1208 ; (x,r) max 0.5627 min 0.1388 | theta_down on Inv(clW): min 0.00246 max 0.04229 nan 0 ; on Q-side Inv(R): min -0.05963 max 0.00390 | time 18.9
+gamma 0.02100 P1 (0.25083,0.04038) mu_u -2.0238 mu_s -0.1281 | tip (0.23333,0.06312) Y (0.23610,0.05337) E (0.3123,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 14348 ; W-side 11879 ; Inv(clW) 2149 (del iters 6) | clearance ray 0.00549 ext 0.02935 | Inv(clW): dist to ray 0.00710, cells within 2 cells of leaf arc 32, min dist to arc 0.000007
+   det on Inv(clW) cell centers: phys max 0.6578 min 0.1134 ; (x,r) max 0.5774 min 0.1310 | theta_down on Inv(clW): min 0.00143 max 0.04422 nan 0 ; on Q-side Inv(R): min -0.06003 max 0.00269 | time 18.6
+gamma 0.02250 P1 (0.25066,0.04011) mu_u -2.2552 mu_s -0.1110 | tip (0.23205,0.06367) Y (0.23435,0.05468) E (0.3074,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 13060 ; W-side 10985 ; Inv(clW) 1375 (del iters 6) | clearance ray 0.00573 ext 0.02633 | Inv(clW): dist to ray 0.00915, cells within 2 cells of leaf arc 30, min dist to arc 0.000005
+   det on Inv(clW) cell centers: phys max 0.6843 min 0.1035 ; (x,r) max 0.5972 min 0.1204 | theta_down on Inv(clW): min 0.00001 max 0.04703 nan 0 ; on Q-side Inv(R): min -0.06071 max 0.00125 | time 16.5
+gamma 0.02300 P1 (0.25060,0.04002) mu_u -2.3314 mu_s -0.1062 | tip (0.23163,0.06367) Y (0.23560,0.05215) E (0.3017,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 10597 ; W-side 8700 ; Inv(clW) 1263 (del iters 6) | clearance ray 0.00719 ext 0.02017 | Inv(clW): dist to ray 0.01242, cells within 2 cells of leaf arc 31, min dist to arc 0.000008
+   det on Inv(clW) cell centers: phys max 0.6918 min 0.1007 ; (x,r) max 0.6028 min 0.1175 | theta_down on Inv(clW): min -0.00039 max 0.04792 nan 0 ; on Q-side Inv(R): min -0.06097 max 0.00080 | time 16.1
+gamma 0.02400 P1 (0.25050,0.03984) mu_u -2.4827 mu_s -0.0975 | tip (0.23083,0.06422) Y (0.23460,0.05270) E (0.3014,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 7939 ; W-side 6352 ; Inv(clW) 998 (del iters 6) | clearance ray 0.01013 ext 0.02178 | Inv(clW): dist to ray 0.01389, cells within 2 cells of leaf arc 30, min dist to arc 0.000002
+   det on Inv(clW) cell centers: phys max 0.7071 min 0.0954 ; (x,r) max 0.6141 min 0.1117 | theta_down on Inv(clW): min -0.00122 max 0.04970 nan 0 ; on Q-side Inv(R): min -0.06133 max -0.00000 | time 14.4
+gamma 0.02500 P1 (0.25039,0.03966) mu_u -2.6329 mu_s -0.0899 | tip (0.23005,0.06449) Y (0.23385,0.05291) E (0.2952,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 6324 ; W-side 4970 ; Inv(clW) 821 (del iters 7) | clearance ray 0.01235 ext 0.01612 | Inv(clW): dist to ray 0.01532, cells within 2 cells of leaf arc 26, min dist to arc 0.000017
+   det on Inv(clW) cell centers: phys max 0.7194 min 0.0910 ; (x,r) max 0.6231 min 0.1068 | theta_down on Inv(clW): min -0.00185 max 0.05141 nan 0 ; on Q-side Inv(R): min -0.06166 max -0.00084 | time 13.2
+gamma 0.02600 P1 (0.25028,0.03948) mu_u -2.7820 mu_s -0.0832 | tip (0.22929,0.06477) Y (0.23310,0.05313) E (0.2877,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 5286 ; W-side 4110 ; Inv(clW) 718 (del iters 6) | clearance ray 0.01416 ext 0.00968 | Inv(clW): dist to ray 0.01661, cells within 2 cells of leaf arc 29, min dist to arc 0.000002
+   det on Inv(clW) cell centers: phys max 0.7340 min 0.0867 ; (x,r) max 0.6341 min 0.1020 | theta_down on Inv(clW): min -0.00269 max 0.05311 nan 0 ; on Q-side Inv(R): min -0.06211 max -0.00157 | time 14.6
+gamma 0.02700 P1 (0.25018,0.03931) mu_u -2.9305 mu_s -0.0772 | tip (0.22854,0.06504) Y (0.23235,0.05337) E (0.2895,0.1090) | P1 in W True Q in W False
+   Inv(R) cells n=1536: 4532 ; W-side 3469 ; Inv(clW) 661 (del iters 6) | clearance ray 0.01566 ext 0.01240 | Inv(clW): dist to ray 0.01777, cells within 2 cells of leaf arc 27, min dist to arc 0.000006
+   det on Inv(clW) cell centers: phys max 0.7467 min 0.0833 ; (x,r) max 0.6437 min 0.0982 | theta_down on Inv(clW): min -0.00340 max 0.05474 nan 0 ; on Q-side Inv(R): min -0.06240 max -0.00227 | time 14.8

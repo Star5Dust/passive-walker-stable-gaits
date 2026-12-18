@@ -1,0 +1,23 @@
+s [0.6057068642773798862970705854 +/- 5.38e-29]
+fixed-point Newton [0.25324059 0.04431342] [[0.25324059198 +/- 4.89e-12], [0.044313422036 +/- 7.14e-13]]
+fixed-point Newton [0.2456277  0.09702652] [[0.24562770499 +/- 9.75e-12], [0.09702651585 +/- 1.49e-12]]
+grid, survivors, models 256 22 262
+grid, survivors, models 512 24 262
+grid, survivors, models 1024 29 6
+grid, survivors, models 2048 31 6
+grid, survivors, models 4096 28 6
+grid, survivors, models 8192 26 6
+grid, survivors, models 16384 28 4
+grid, survivors, models 32768 25 4
+grid, survivors, models 65536 32 4
+grid, survivors, models 131072 29 2
+grid, survivors, models 262144 32 2
+grid, survivors, models 524288 27 2
+grid, survivors, models 1048576 29 2
+distance 5.756488608266163e-07
+image 0 1.8121964370590262e-05
+image 1 2.3925025377153157e-05
+det 0 [1.76 +/- 6.50e-3]
+det 1 [-6.1 +/- 0.0603]
+wall 12.44108169991523
+PASS

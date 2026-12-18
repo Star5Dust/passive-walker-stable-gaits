@@ -1,0 +1,40 @@
+{
+  "tangencies": [
+    {
+      "source": "thm4_tangencies/snapshot/snapshot/logs/fold1.npz g,x[k//2], thm4_tangencies/snapshot/code/flow.py data; thm4_tangencies/snapshot/code/check.py ga,aa,system; supplement",
+      "gamma": 0.01861182121778378,
+      "node": 38,
+      "center": [
+        0.24566500535956598,
+        -0.24010257452519124
+      ],
+      "gamma_radius": "3e-14",
+      "theta_radius": "2e-12",
+      "node_radius": "4e-12"
+    },
+    {
+      "source": "thm4_tangencies/snapshot/snapshot/logs/fold2.npz g,x[k//2], thm4_tangencies/snapshot/code/flow.py data; thm4_tangencies/snapshot/code/check.py ga,aa,system; supplement",
+      "gamma": 0.018407836821769823,
+      "node": 70,
+      "center": [
+        0.24441617774414445,
+        -0.23902859842218993
+      ],
+      "gamma_radius": "3e-14",
+      "theta_radius": "2e-12",
+      "node_radius": "4e-12"
+    }
+  ],
+  "panels": [
+    0.01861082121778378,
+    0.01861182121778378,
+    0.018612821217783782
+  ],
+  "shear": -0.6812682245317665,
+  "numerical_gap": [
+    3.023761953602211e-07,
+    -1.197930643570544e-13,
+    -3.0184812926936644e-07
+  ],
+  "seconds": 2.88
+}
