@@ -1,5 +1,5 @@
-"""C、D 浮点找反例：按两字母编码(r 在临界线左/右)求周期轨道, 样条初值 + 精确映射多重打靶 Newton。
-python floatCD.py nmax γ..."""
+"""Floating-point search for counterexamples to C and D. Encode periodic orbits by the side of the critical line in r. Use spline seeds and Newton multiple shooting with the full map.
+python -B floatCD.py NMAX CAP SLOPE ..."""
 from fl import *
 import sys,time
 from scipy.interpolate import RectBivariateSpline as RBS
@@ -11,7 +11,7 @@ def necklaces(n):
     v=v[(m==v)&prim];return ((v[:,None]>>np.arange(n))&1).astype(int)
 @njit(cache=True)
 def shoot(X,z,it):
-    """循环多重打靶 Newton; 返回 resid, det 数组"""
+    """Cyclic multiple shooting with Newton iteration. Return resid and det arrays."""
     n=X.shape[0];J=np.empty((n,8));last=1e9
     for q in range(it):
         for i in range(n):
@@ -20,7 +20,7 @@ def shoot(X,z,it):
         res=0.
         # d_{i+1}=A_i d_i + c_i ; d_n=d_0 
         M=np.eye(2);c=np.zeros(2)
-        # 为稳定起见用稠密循环矩阵
+        # Use a dense cyclic matrix for stability.
         G=np.zeros((2*n,2*n));b=np.zeros(2*n)
         for i in range(n):
             k=(i+1)%n
@@ -43,7 +43,7 @@ def cycles(g,n,cap=10**9,rng=np.random.default_rng(1)):
     S=necklaces(n)
     if len(S)>cap: S=S[rng.choice(len(S),cap,replace=False)]
     m=len(S);X=np.full((m,n),.25);Rr=np.where(S==1,.075,.035)
-    # 临界线: dr'/dr=0
+    # Critical line: dr'/dr=0
     rc=np.array([rs[np.argmin(sr(x,rs)[0])] for x in xs])
     for it in range(60):
         C=np.interp(X,xs,rc);tgt=np.roll(Rr,-1,1)
@@ -63,7 +63,7 @@ def main(a):
     for n in range(1,nmax+1):
         _,m,o=cycles(g,n,cap);k=0
         for P,J in o:
-            # 最小周期 & 去重
+            # Least period and duplicate removal
             if any(n%d==0 and np.abs(P-np.roll(P,-d,0)).max()<1e-7 for d in range(1,n)): continue
             key=(n,)+tuple(np.round(sorted(P[:,0])[0:2],8) if n>1 else np.round(P[0],8))
             if key in seen: continue
@@ -85,7 +85,7 @@ def main(a):
                 rW+=1;i=int(np.argmax(det))
                 if det[i]>dW: dW=float(det[i]);dWp=(n,P[i].tolist(),tu[i].tolist())
         cnt[n]=k
-    return f"γ={g} 轨道数(在R内) {cnt} W型 {rW}\n   C ∂R余量 {mb:.5f} {mbp} 越出R的周期轨道最小越出量 {gap:.5f}\n   |r-.05|<.003 处 max u(Py)={u05:.6f} {u05p} 最近 |r-.05|={near05:.2e}\n   r>=.05且|u(Py)|<=e 的 t 余量 {tm:.6f} {tmp} ; r>=.05 的 min|u(Py)|={near:.2e}\n   D max|det| (W型) {dW:.5f} {dWp}  CPU {time.process_time()-t0:.0f}s"
+    return f"γ={g} orbit counts (in R) {cnt} W-type {rW}\n   C ∂R margin {mb:.5f} {mbp} minimum excursion of periodic orbits outside R {gap:.5f}\n   |r-.05|<.003 max u(Py)={u05:.6f} {u05p} nearest |r-.05|={near05:.2e}\n   r>=.05 and |u(Py)|<=e t margin {tm:.6f} {tmp} ; r>=.05 min|u(Py)|={near:.2e}\n   D max|det| (W-type) {dW:.5f} {dWp}  CPU {time.process_time()-t0:.0f}s"
 if __name__=="__main__":
     from multiprocessing import Pool
     nmax=int(sys.argv[1]);cap=int(sys.argv[2]);gs=[float(x) for x in sys.argv[3:]]

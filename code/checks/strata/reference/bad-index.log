@@ -1,0 +1,15 @@
+﻿python : Traceback (most recent call last):
+At line:38 char: 1
++ python -B checks/strata/check.py bad-index 2>&1 | Out-File -Encoding utf8 checks/strata/logs ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "checks\strata\check.py", line 243, in <module
+>
+    if 'bad-index' in sys.argv:idx[0,0,0]=1052;inputs(0,0,192,S)
+                                               ~~~~~~^^^^^^^^^^^
+  File "checks\strata\check.py", line 106, in inputs
+    assert all(abs(v)<1 for v in Z),(l,i,j,n,Z)
+           ~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (1052, 0, 0, 192, ([-11.0 +/- 0.0319], [-4.6e+1 +/- 0.324], [-5.10331948786658263 +/- 9.14e-18]))

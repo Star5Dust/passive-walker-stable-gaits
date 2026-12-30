@@ -1,0 +1,11 @@
+Proposition L PASS  open items []
+  levels [{"n": 64, "N": 4096, "failed": 0, "cyclic": 271, "gap": 4, "components": 1, "edges": 18716, "deleted_components": 0, "deleted": 0, "margin": "empty", "remaining": 271, "H": [193, 159, 124]}, {"n": 128, "N": 1084, "failed": 0, "cyclic": 576, "gap": 9, "components": 1, "edges": 7804, "deleted_components": 0, "deleted": 0, "margin": "empty", "remaining": 576, "H": [433, 358, 283]}, {"n": 256, "N": 2304, "failed": 0, "cyclic": 774, "gap": 18, "components": 3, "edges": 16793, "deleted_components": 1, "deleted": 181, "margin": 0.0006580779750938664, "remaining": 593, "H": [355, 206, 0]}]
+Proposition A PASS  open items []
+  slices finished 48  outside J 0  largest U, slice, cell, margin per class [[0.4095375094269693, "1", [106, 93], 0.00046249057303068494], [1.0205761917858371, "48", [110, 208], 0.00942380821416286], [1.8639479887543573, "1", [104, 237], 0.0160520112456427]]
+Data checks alone: L ok, A ok
+Negative controls {"limit": ["1", 584, 0.4095375094269693, "class 0 over limit"], "shift": 170, "SHA": true, "ok": true, "cpu": 0.0}  replay of L {"ok": true, "n": 256}  replay of a slice {"ok": true, "key": "48", "count": 1}
+Stopped [{"reason": "main computation finished"}, {"reason": "all items of this run finished"}, ""]
+CPU seconds of the archived run 3270, ball arithmetic and samples included: {"S1": 37.8, "main": 1.9, "S1compile": 78.0, "smoke": 16.6, "L": 74.6, "A": 1687.5, "controls": 0.2, "clean": 1.0, "cleancompile": 74.5, "cleanL": 70.8, "cleanA": 26.8, "S5": 208.3, "S4a": 932.6, "S4b": 59.5}
+The results are conditional on the paddings of rj.py, on binary64 rounding to nearest, and on NumPy, Numba and SciPy.
+The premise that p and O are the only periodic orbits inside W at the left end is not checked here.
+Ball arithmetic (gives no confirmation unless ok is true): cells with the largest U {"ok": false, "tested": 300, "undecided": 300}  remaining cells of L {"ok": false, "H": [361, 212, 6]}  edge pieces of (S1) {"ok": true, "count": 64}

@@ -1,0 +1,6 @@
+cyclic cells of the last levels 48287 per class [28309, 14066, 6032] compared with a stored U 14236 stored minus recomputed, least/largest 1.2827362840721764e-15 9.875463424483747e-15
+E and F meet 48287 ; cells without a stored U do not exceed the 100th, groups 129
+class 0 largest U 0.40953750942696765 slice 1 cell (106, 93) margin 0.0004624905730323612
+class 10 largest U 1.0205761917858318 slice 48 cell (110, 208) margin 0.009423808214168284
+class 11 largest U 1.8639479887543493 slice 1 cell (104, 237) margin 0.016052011245650703
+PASS CPU 9.84375

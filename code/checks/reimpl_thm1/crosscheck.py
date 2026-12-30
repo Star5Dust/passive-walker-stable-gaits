@@ -1,4 +1,4 @@
-"""用完全不同的积分器 (scipy DOP853, rtol 1e-13) 核对 P; 并复算带边最紧点"""
+"""Check P with SciPy DOP853 (rtol 1e-13) and recompute the tightest strip-edge points."""
 from fl import *
 from scipy.integrate import solve_ivp
 def ref(x,r,g):
@@ -12,7 +12,7 @@ def ref(x,r,g):
 rng=np.random.default_rng(11);m=0;J=np.empty(8)
 for _ in range(150):
     x,r,g=rng.uniform([.19,.016,.0165],[.32,.109,.028]);c=Pf(x,r,zof(g),J);q=ref(x,r,g);m=max(m,abs(J[0]-q[0]),abs(J[1]-q[1]),c)
-print('150 点最大差',m)
+print('150 points, maximum difference',m)
 for g,t,u in ((.0165,-.0045,ee),(.0165,-.0045,-ee),(.0165,.023,ee),(.028,.023,ee),(.028,-.0045,-ee)):
     z=zof(g);v=lambda q:q[0,0];a,b=fromstrip(np.array([[t],[0.]]),np.array([[u],[0.]]),np.array([[z],[0.]]),0,np.zeros((1,3),np.int64))
-    q=ref(v(a),v(b),g);print(g,t,u,'-> (T,U)=',tuf(q[0],q[1],z),'U 边余量',-np.sign(u)*tuf(q[0],q[1],z)[1]-ee)
+    q=ref(v(a),v(b),g);print(g,t,u,'-> (T,U)=',tuf(q[0],q[1],z),'U edge margin',-np.sign(u)*tuf(q[0],q[1],z)[1]-ee)

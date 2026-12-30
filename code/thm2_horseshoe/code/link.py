@@ -18,7 +18,16 @@ assert gamma_exact(su)>=Fraction('0.0280051')
 print('exact endpoint coverage PASS',sl,su,file=sys.stderr,flush=True)
 sel=np.array([k*1.<=sl*ns and su*ns<=k+1. for i,j,k,nx,nr,ns in keys])
 keys=keys[sel];p=p[sel];print('gamma slab',ga,gb,'normalized s',sl,su,'models',len(keys),flush=True)
-check_gradient(p[:,1:],'link')
+models=p[:,1:]
+check_gradient(models,'link')
+coeff=np.zeros(models.shape[:2])
+for i in range(m):
+ coeff=np.nextafter(coeff+abs(models[:,:,i]),np.inf)
+# evaluate uses the last column alone as E(p), before its 1e-12 allowance.
+remainder=np.nextafter(models[:,:,-1],np.inf)
+print('link coefficient sum upper',format(coeff.max(),'.17g'),'E upper',format(remainder.max(),'.17g'),file=sys.stderr,flush=True)
+assert coeff.max()<1, 'link coefficient sum'
+assert remainder.max()<1e-4, 'link remainder E'
 @njit
 def core_mask(n,K,L,U):
  it=0

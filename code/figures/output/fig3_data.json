@@ -1,5 +1,5 @@
 {
-  "panel_source": "main text J lower bound, numerical post-tangency sample; pair.py A,B at lower bound",
+  "panel_source": "main text J lower bound, numerical sample at slope 0.019; pair.py A,B at lower bound",
   "R": [
     0.19,
     0.32,

@@ -1,4 +1,4 @@
-"""健全性抽查: 随机盒内随机点的浮点值必须落在包围内"""
+"""Soundness check: floating-point values at random points in random boxes must lie in the enclosures."""
 from cellmap import *
 import time
 rng=np.random.default_rng(5);viol=0;tot=0;fail=0;tc=0
@@ -14,7 +14,7 @@ for it in range(300):
         c=[J[14]-1e-10<=K[0]<=J[15]+1e-10,J[16]-1e-10<=K[1]<=J[17]+1e-10,abs(lin[0])<=J[6]+1e-10,abs(lin[1])<=J[7]+1e-10,J[8]-1e-8<=det<=J[9]+1e-8,J[10]-1e-10<=tu[0]<=J[11]+1e-10,J[12]-1e-10<=tu[1]<=J[13]+1e-10]
         tot+=len(c)
         if not all(c): viol+=c.count(False);print('VIOL',it,k,c,p,J)
-print('抽查',tot,'违反',viol,'包围失败盒',fail,'均时',tc/300)
+print('tests',tot,'violations',viol,'boxes without an enclosure',fail,'mean time',tc/300)
 for n,wz in ((32,.03),(64,.03),(128,.03),(64,.06)):
     for D in (2,3):
         xs=np.linspace(.2,.31,12);rs=np.linspace(.017,.108,12);C=np.array([(a,b) for a in xs for b in rs]);t=time.perf_counter();o=cells(C,.065/n,.0465/n,.3,wz,D,(T2,T3)[D-2],(M2,M3)[D-2]);t=time.perf_counter()-t

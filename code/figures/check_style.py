@@ -1,11 +1,11 @@
 from pathlib import Path
 import pymupdf as pdf
 palette=set('000000 E69F00 56B4E9 009E73 F0E442 0072B2 D55E00 CC79A7'.split())
-for i in (1,2,3,4,6):
+for i in (2,3,4):
  p=Path(__file__).resolve().parent/'output'/f'fig{i}.pdf'
  with pdf.open(p) as doc:
   page=doc[0]
-  assert len(doc)==1 and abs(page.rect.width-(453.6 if i in (1,3) else 360))<.01 and p.stat().st_size<3000000
+  assert len(doc)==1 and abs(page.rect.width-(453.6 if i==3 else 360))<.01 and p.stat().st_size<3000000
   fonts=page.get_fonts()
   assert fonts and all(doc.extract_font(f[0])[3] for f in fonts)
   colors=set()

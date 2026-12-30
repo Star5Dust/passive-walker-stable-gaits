@@ -1,0 +1,22 @@
+slices 48 status {'done'} bisected []
+slices meet and cover [-1,1]; least excess of a box over its slice 2.083329689317459e-11 gamma(-1)= 0.016428114 gamma(1)= 0.028096128 last n {256}
+the box of gamma_- contains 0.0165 strictly:  4.83680799662104e-15 4.844967030832642e-15
+cells n=32..256: every index covers its nominal cell
+1 32 cells 1024 parts 2 candidates 12277 dropped 5877 cyclic here 162 recorded 162 rectangles only 294 gap 1 kept in excess 0
+1 64 cells 648 parts 2 candidates 8379 dropped 3813 cyclic here 296 recorded 296 rectangles only 501 gap 4 kept in excess 0
+1 128 cells 1184 parts 3 candidates 19117 dropped 7458 cyclic here 705 recorded 705 rectangles only 1009 gap 9 kept in excess 0
+1 256 cells 2820 parts 6 candidates 52280 dropped 22117 cyclic here 1107 recorded 1107 rectangles only 2412 gap 18 kept in excess 0
+24 32 cells 1024 parts 2 candidates 12009 dropped 6045 cyclic here 115 recorded 115 rectangles only 246 gap 1 kept in excess 0
+24 64 cells 460 parts 1 candidates 6488 dropped 3178 cyclic here 218 recorded 218 rectangles only 385 gap 3 kept in excess 0
+24 128 cells 872 parts 2 candidates 14385 dropped 5661 cyclic here 496 recorded 496 rectangles only 717 gap 6 kept in excess 0
+24 256 cells 1984 parts 4 candidates 39073 dropped 16942 cyclic here 1127 recorded 1127 rectangles only 1708 gap 14 kept in excess 0
+48 32 cells 1024 parts 2 candidates 11491 dropped 5986 cyclic here 91 recorded 91 rectangles only 195 gap 0 kept in excess 0
+48 64 cells 364 parts 1 candidates 4764 dropped 2327 cyclic here 132 recorded 132 rectangles only 274 gap 1 kept in excess 0
+48 128 cells 528 parts 2 candidates 6884 dropped 2532 cyclic here 261 recorded 261 rectangles only 412 gap 3 kept in excess 0
+48 256 cells 1044 parts 3 candidates 16117 dropped 6666 cyclic here 500 recorded 500 rectangles only 784 gap 8 kept in excess 0
+L 64 cells 4096 parts 38 candidates 42240 dropped 23524 cyclic here 271 recorded 271 rectangles only 646 gap 4 components 1 deleted 0 deleted cells 0 least margin None remaining 271 H=[193, 159, 124] with the family of the program H=[193, 159, 124] recorded H=[193, 159, 124] remaining 271
+L 128 cells 1084 parts 3 candidates 14416 dropped 6612 cyclic here 576 recorded 576 rectangles only 886 gap 9 components 1 deleted 0 deleted cells 0 least margin None remaining 576 H=[433, 358, 283] with the family of the program H=[433, 358, 283] recorded H=[433, 358, 283] remaining 576
+L 256 cells 2304 parts 5 candidates 33510 dropped 16717 cyclic here 774 recorded 774 rectangles only 1935 gap 18 components 3 deleted 1 deleted cells 181 least margin 0.0006580780750938668 remaining 593 H=[355, 206, 0] with the family of the program H=[355, 206, 0] recorded H=[355, 206, 0] remaining 593
+total {'level': 195, 'rows': 212656, 'none': 0, 'cand': 3328010, 'rej': 1458278, 'prog': 1458278, 'amb': 0, 'frac': 8770}
+least L-R of the edges dropped by the program (1e-12) 1.958588935566802e-09 largest rounding bound 4.015814197026788e-14 levels with a different number of edges []
+PASS CPU 9.546875

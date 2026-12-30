@@ -1,0 +1,4 @@
+Mutation tests 
+hash exit=1 AssertionError: SHA-256 
+H2 exit=1 AssertionError: H target 
+limit exit=1 AssertionError: class limit 

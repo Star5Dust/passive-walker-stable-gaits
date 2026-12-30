@@ -1,4 +1,4 @@
-"""Run before reproducing, optionally with the original project root as argument."""
+"""Run before reproducing, optionally with the root of a second distribution copy as argument."""
 from pathlib import Path
 from hashlib import sha256
 import sys
@@ -14,7 +14,7 @@ for row in (base/'MANIFEST.txt').read_text(encoding='utf-8').splitlines():
     seen.add(name)
     if flag=='unchanged':
         same+=1
-        if len(sys.argv)>1 and sha(Path(sys.argv[1])/source)!=digest:bad.append('source '+source)
+        if len(sys.argv)>1 and sha(Path(sys.argv[1])/name)!=digest:bad.append('source '+name)
 actual={p.relative_to(base).as_posix() for p in base.rglob('*') if p.is_file()
         and p!=base/'MANIFEST.txt'}
 bad.extend(sorted(actual^seen))

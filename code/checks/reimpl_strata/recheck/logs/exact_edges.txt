@@ -1,0 +1,2 @@
+dropped edges checked exactly (first, second normal) [217305, 1240973] total 1458278
+PASS CPU 14.046875

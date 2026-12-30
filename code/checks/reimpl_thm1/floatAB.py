@@ -1,4 +1,4 @@
-"""A、B 的浮点网格(含边界)"""
+"""Floating-point grid for A and B, including the boundary."""
 from maps import *
 import time
 @njit(cache=True)
@@ -15,13 +15,13 @@ if __name__=="__main__":
     ts=np.linspace(ILO,IHI,111);us=np.linspace(-ee,ee,9)
     t0=time.time();o=scan(ts,us,zs);print('time',time.time()-t0,'nan',np.isnan(o).sum())
     def rep(n,m,t=ts,u=us):
-        i=np.unravel_index(np.argmin(m),m.shape);print(f"{n:28s} min余量 {m[i]:.4e}  at γ={G[i[0]]:.6f} t={t[i[1]]:.6f} u={u[i[2]] if len(i)>2 else 0:.6f}")
+        i=np.unravel_index(np.argmin(m),m.shape);print(f"{n:28s} min margin {m[i]:.4e}  at γ={G[i[0]]:.6f} t={t[i[1]]:.6f} u={u[i[2]] if len(i)>2 else 0:.6f}")
     T,U=o[...,0],o[...,1]
     print('T range',T.min(),T.max())
     rep('A T-ILO',T-ILO);rep('A IHI-T',IHI-T)
     rep('A -e-U(u=e)',(-ee-U[:,:,-1:]),u=us[-1:]);rep('A U(u=-e)-e',(U[:,:,:1]-ee),u=us[:1])
     at=np.abs(ts)[None,:,None];m=np.maximum(dd-np.abs(T),at-np.abs(T));rep('A max(d-|T|,|t|-|T|)',m)
-    rep('A 比值 1-|T|/max(d,|t|)',1-np.abs(T)/np.maximum(dd,at))
+    rep('A ratio 1-|T|/max(d,|t|)',1-np.abs(T)/np.maximum(dd,at))
     tL=np.linspace(-dd,dd,41);uL=us;o=scan(tL,uL,zs);T,U,Tt,Tu,Ut,Uu=[o[...,q] for q in range(6)]
     rep('B d-|T|',dd-np.abs(T),tL);rep('B 1-|Tt|-|Tu|/5',1-abs(Tt)-abs(Tu)/5,tL);rep('B -Uu-5|Ut|-1',-Uu-5*abs(Ut)-1,tL)
     det=Tt*Uu-Tu*Ut;rep('B det',det,tL);rep('B 1-det',1-det,tL)

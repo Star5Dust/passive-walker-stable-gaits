@@ -3,8 +3,8 @@ from pathlib import Path
 import ast, argparse, json, os, subprocess, sys, tempfile, time
 root = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
-parser.add_argument("target",choices="thm1 join sets thm2 link fresh sample reverse thm4 audit isolation AB E CD CD0685 interface archived".split())
-if sys.argv[1:]==['R099']: sys.argv[1]='interface'  # Legacy command
+parser.add_argument("target",choices="thm1 join sets thm2 link fresh sample reverse isolation AB E CD CD0685 interface archived prefix strata recheck counts windows slope direct direct-part".split())
+
 mode = parser.parse_args().target
 if not __debug__ or os.environ.get('PYTHONOPTIMIZE'):
     sys.exit('Enable assertions')
@@ -77,6 +77,31 @@ def main():
     H='thm2_horseshoe'
     R='checks/reimpl_thm1'
     if mode=='fresh':return fresh()
+    if mode=='prefix':
+        return step('arcs_prefix','verify.py','logs/stdout.txt','ALL STEPS AS EXPECTED')
+    if mode=='strata':
+        return step('strata','e1.py')
+    if mode=='recheck':
+        for script,name in [('check','graph'),('count','count'),('spot','spot')]:
+            step('checks/strata',script+'.py','logs/'+name+'.log')
+        return
+    if mode=='counts':
+        step('checks/necklaces','count_check.py','logs/output.txt','ALL CHECKS PASSED')
+        return step('checks/necklaces','count_patterns.py','logs/patterns.txt','ALL CHECKS PASSED')
+    if mode in ('direct','direct-part'):
+        # Lemmas 6.20 and 6.23 without map.npz. Stored results of the same programs are reused.
+        d='checks/reimpl_strata'
+        kind='main' if mode=='direct' else 'part'
+        if not (root/d/'out/first.ok').exists():
+            step(d,'code/run.py compile')
+            step(d,'code/run.py first')
+        step(d,'code/run.py '+kind)
+        if kind=='main':
+            rows=(root/d/'out/summary.txt').read_text(encoding='utf-8')
+            assert 'Proposition L PASS ' in rows and 'Proposition A PASS ' in rows
+        return step(d,'code/compare_reference.py '+kind,'logs/compare.txt','ALL EQUAL TO REFERENCE')
+    if mode in ('windows','slope'):
+        return step('exploration/'+mode,'scan.py' if mode=='windows' else 'run.py')
     if mode=='thm1':
         step('thm1_stable_gaits','run_all.py','run.txt','ALL CHECKS PASSED')
         assert (root/'thm1_stable_gaits/logs/build.txt').read_text().startswith('1053 ')
@@ -101,12 +126,6 @@ def main():
                 print('Sample only')
             elif data['ALL_VERIFIED'] is not True or data['unresolved'] or data['mode']!=kind or (kind=='sets' and data['boxes_ok']!=24037):sys.exit(kind+' incomplete')
         if mode=='thm2':step(H,'code/reverse_incl.py','logs/reverse.txt','24037 boxes; 13134 with a successor; 7174 box parts with successor and possible predecessor; outside int R: 0 ;')
-    elif mode in ('thm4','audit'):
-        step('thm4_tangencies','audit.py'+(' --generate' if mode=='thm4' else ''))
-        if (root/'thm4_tangencies/replay/logs/audit.txt').read_text().splitlines()[-1]!='PASS':sys.exit('audit incomplete')
-        for f in ('p1_in_L_check',):
-            step('thm4_tangencies','checks/'+f+'.py','logs/'+f+'.txt','PASS')
-        print('PASS')
     elif mode=='isolation':
         for suffix,size in [('', '192 64'),('_ext','384 32')]:
             cmd='../code/grid'+suffix+'.py 4 3 '
@@ -130,7 +149,7 @@ def main():
         for row,count in zip(lines,[2059,2061],strict=False):
             assert int(row.split()[1])==count
             l,h=ast.literal_eval(row.split(' in ')[1].split(' pi')[0])
-            assert .07<l<h<.78
+            assert .0707<l<h<.4122
         assert len(lines)==3 and lines[-1]=='PASS'
     elif mode=='archived':
         for name in ('strictCD','strictCD_0685'):

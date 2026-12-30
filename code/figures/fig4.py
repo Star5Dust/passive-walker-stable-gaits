@@ -2,12 +2,13 @@ from style import *
 from matplotlib.legend import Legend
 from matplotlib.legend_handler import HandlerPatch
 from matplotlib.patches import FancyArrowPatch
-mpl.rcParams.update({'legend.fontsize':9,'xtick.labelsize':9,'ytick.labelsize':9}) # about 8 pt at the printed width
+sans(10,9.6) # printed at 0.96 of this size
 def arrow(c,style,label):return FancyArrowPatch((0,0),(1,0),arrowstyle=style,color=c,lw=1,label=label)
 def draw(legend,orig_handle,xdescent,ydescent,width,height,fontsize):
  y=height/2-ydescent
  return FancyArrowPatch((-xdescent,y),(width-xdescent,y),shrinkA=0,shrinkB=0,mutation_scale=fontsize,arrowstyle=orig_handle.get_arrowstyle())
 Legend.update_default_handler_map({FancyArrowPatch:HandlerPatch(patch_func=draw)})
+dashdot=(0,(5,1.5,1.2,1.5))
 src='thm2_horseshoe/code/hsets_g028.json'
 H=json.loads(read(src))
 D=dict(source=src,sets=H,parameter=horse(),vertices={})
@@ -32,14 +33,15 @@ for i,h in H.items():
 v,w=D['vertices'].values()
 gap=D['gap']=[w[3],w[2],v[1],v[0]]
 D['outer']=[*w[:3],*v[1:],v[0],w[3]]
-ax.add_patch(plt.Polygon(gap,fill=False,ec=black,lw=.85,zorder=3))
+# The other two sides of G are the sides of N_1 and N_0 drawn above.
+for e in (gap[1:3],gap[3:]+gap[:1]):ax.plot(*np.array(e).T,color=black,lw=1.2,ls=dashdot,zorder=3)
 ax.text(*(np.mean(gap,0)-[.002,0]),'$G$',ha='center')
 for j in range(2):
  a,b=state(*fixed(g,bool(j)),g)
  ax.plot(a,a+b,'x',color=gray,zorder=6)
  ax.annotate([r'$p_\gamma$','$Q$'][j],(a,a+b),((5,-6) if not j else (-12,5)),textcoords='offset points')
 ax.set(xlim=(.247,.323),ylim=(-.009,.028),xlabel=r'$\theta$',ylabel=r'$\theta+\dot\theta$')
-groups(f,[key(blue,'h-sets'),key(black,'gap'),arrow(red,'->','exit'),arrow(green,'-|>','stable')],[key(gray,'$P(N_0)$','--'),key(gray,'$P(N_1)$',':'),key(gray,'fixed points','','x')],(2,2),(.26,.74),size=9)
+groups(f,[key(blue,'h-sets'),key(black,'gap',dashdot),arrow(red,'->','exit'),arrow(green,'-|>','stable')],[key(gray,'$P(N_0)$','--'),key(gray,'$P(N_1)$',':'),key(gray,'fixed points','','x')],(2,2),(.26,.74),size=10)
 from decimal import Decimal, getcontext
 getcontext().prec=60
 D['exact_vertices_decimal']={}

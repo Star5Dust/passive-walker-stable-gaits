@@ -1,4 +1,4 @@
-"""Compare every displayed field except named elapsed times, with optional project root."""
+"""Compare every displayed field except named elapsed times, with optional baseline distribution root."""
 from pathlib import Path
 import difflib, sys, re
 here = Path(__file__).resolve().parent
@@ -19,8 +19,8 @@ def clean(p):
         rows[i] = row
     return rows
 bad = False
-for d,old,names in [(here,'\u7a33\u5b9a\u6b65\u6001\u7248','versions build d4 d5 pair strip'),(here.parent/'thm1_join','R119','check')]:
-    base = Path(sys.argv[1])/'work'/old/'logs' if len(sys.argv)>1 else d/'reference'
+for d,names in [(here,'versions build d4 d5 pair strip'),(here.parent/'thm1_join','check')]:
+    base = Path(sys.argv[1])/d.name/'logs' if len(sys.argv)>1 else d/'reference'
     for name in names.split():
         a,b = base/(name+'.txt'),d/'logs'/(name+'.txt')
         diff = list(difflib.unified_diff(clean(a),clean(b),str(a),str(b),lineterm=''))

@@ -1,4 +1,4 @@
-"""Contact checks for Sections SC3 and SC4 (parts C and D).
+"""Contact checks for Section SC3 (parts C and D).
 Part A (interval, python-flint): the supplied enclosure at gamma=0.009 lies in the interior of R.
 Part B (stored certificates): lower bound of b=-theta(T) in the Taylor models covering R x [0.004,0.028].
 Part C (floating point, NOT a proof): zeros of h within one step at P1 and Q for several slopes.

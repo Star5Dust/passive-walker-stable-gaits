@@ -1,0 +1,105 @@
+$ python -B cells.py
+  exact endpoint coverage PASS 0.9376831337499727 0.9399342750290653
+  link 259 G upper 0.0551371929253089
+  rebuilt: n 3072 cells 7388 worst margin 0.00360914363714874 sha256 3d68e2ce110c87f38b1d47d9bb88d4c00090ca6ade48218df2755b8f37dd55fa
+  stored:  n 3072 cells 7388 sha256 3d68e2ce110c87f38b1d47d9bb88d4c00090ca6ade48218df2755b8f37dd55fa
+  only rebuilt 0 only stored 0
+  log of link.py equal to the stored log apart from timings: True
+  CELL SETS IDENTICAL elapsed seconds 12.82
+exit 0 expected 0 OK wall seconds 13.0
+$ python -B check.py --cells logs/cells.npz --orbits orbits.csv
+  cells read from the file given by --cells
+  processes=1 gamma=0.028 link=[0.0279949,0.0280051] n= 3072 J= 7388 s= [1.15867554829548326224662173966818 +/- 1.60e-33] models= 259
+  N 3072 input 7388 core 7140 edges 114307
+  optional spot check: CSV cells and prefixes PASS 65536
+  0 r<50000000e-9 bound <= 44608399 cells 4144 margin>= 5391601 x1e-9 PASS
+  1 r>50000000e-9 bound >= 70794921 cells 2996 margin>= 20794921 x1e-9 PASS
+  1 u>0.00032 bound >= 29270161 cells 2996 margin>= 28950161 x1e-9 PASS
+  01 u<-0.00032 bound <= -4414734 cells 1384 margin>= 4094734 x1e-9 PASS
+  001 u>0.00032 bound >= 1303411 cells 1125 margin>= 983411 x1e-9 PASS
+  0001 u<-0.00032 bound <= -398007 cells 739 margin>= 78007 x1e-9 PASS
+  00001 u>0 bound >= 62200 cells 429 margin>= 62200 x1e-9 PASS
+  00000 abs(u)<0.00032 bound <= 209631 cells 467 margin>= 110369 x1e-9 PASS
+  00001 t>-0.0045 bound >= -1296995 cells 429 margin>= 3203005 x1e-9 PASS
+  00001 t<0.023 bound <= 16180219 cells 429 margin>= 6819781 x1e-9 PASS
+  00000 t>-0.0045 bound >= -1085407 cells 467 margin>= 3414593 x1e-9 PASS
+  00000 t<0.023 bound <= 16264855 cells 467 margin>= 6735145 x1e-9 PASS
+  minimum margin units 1e-9 62200
+  elapsed seconds 0.7028881000587717
+exit 0 expected 0 OK wall seconds 0.77
+$ python -B check.py --cells logs/cells.npz --wrong
+  cells read from the file given by --cells
+  processes=1 gamma=0.028 link=[0.0279949,0.0280051] n= 3072 J= 7388 s= [1.15867554829548326224662173966818 +/- 1.60e-33] models= 259
+  N 3072 input 7388 core 7140 edges 114307
+  optional spot check against numerical orbits: not requested
+  0 r<40000000e-9 bound <= 44608399 cells 4144 margin>= -4608399 x1e-9 FAIL
+  1 r>40000000e-9 bound >= 70794921 cells 2996 margin>= 30794921 x1e-9 PASS
+  1 u>0.00032 bound >= 29270161 cells 2996 margin>= 28950161 x1e-9 PASS
+  01 u<-0.00032 bound <= -4414734 cells 1384 margin>= 4094734 x1e-9 PASS
+  001 u>0.00032 bound >= 1303411 cells 1125 margin>= 983411 x1e-9 PASS
+  0001 u<-0.00032 bound <= -398007 cells 739 margin>= 78007 x1e-9 PASS
+  00001 u>0 bound >= 62200 cells 429 margin>= 62200 x1e-9 PASS
+  00000 abs(u)<0.00032 bound <= 209631 cells 467 margin>= 110369 x1e-9 PASS
+  00001 t>-0.0045 bound >= -1296995 cells 429 margin>= 3203005 x1e-9 PASS
+  00001 t<0.023 bound <= 16180219 cells 429 margin>= 6819781 x1e-9 PASS
+  00000 t>-0.0045 bound >= -1085407 cells 467 margin>= 3414593 x1e-9 PASS
+  00000 t<0.023 bound <= 16264855 cells 467 margin>= 6735145 x1e-9 PASS
+  minimum margin units 1e-9 -4608399
+  elapsed seconds 0.6073268000036478
+exit 1 expected 1 OK wall seconds 0.68
+$ python -B ../checks/prefix/recompute.py
+  gamma=.028 rule b R=[.19,.32]x[.016,.109] s [1.1586755482954831,1.1586755482954836] hat [0.98605840311034654,0.98605840311035686] chart [0.25007629157050532,0.25007629157050554] [0.039140548272832733,0.039140548272832774] [0.49012246140303123,0.49012246140303239] [8.0278652473580028,8.0278652473580561] [20.02139831564401,20.021398315644099]
+  I=[-.0045,.023] e=.00032 d=.0016 r*=.05
+  models 3432 min slope/node/phase [2.37754210e-01 2.30000000e+01 1.05105621e-05] max remainder 2.173368352091168e-06
+  n cells edges 1 598 18136
+  n cells edges 2 1180 37701
+  n cells edges 4 2012 64449
+  n cells edges 8 3270 105694
+  n cells edges 16 5530 182842
+  n cells edges 32 9092 305382
+  n cells edges 64 16200 550624
+  n cells edges 128 27615 949320
+  x r z [0.22070312499999992,0.26931250000000018] [0.02447499999999999,0.10566250000000006] [-0.0023209982801405964,0.020685166853676665]
+  membership 16132 11483 unresolved 0
+  grid 44x78 steps .003 .0012; Taylor degree 4, sin degree 17 tail 1e-16
+  supplement C2 C3 eps_i -1 +1 (imported)
+  0 r 16132 [0.02447499999999999,0.044528125000000029] < .044529 margin > 0.005470
+  1 r 11483 [0.070843749999999955,0.10566250000000006] > .070843 margin > 0.020842
+  0 t 16132 [-0.0034747290705056393,0.019236208429494864] > -.003475 margin > 0.001024
+  0 t 16132 [-0.0034747290705056393,0.019236208429494864] < .019237 margin > 0.003762
+  1 u 11483 [0.029318989689364056,0.064137739689364259] > .029318 margin > 0.028997
+  01 u 5365 [-0.0093313899234512953,-0.0044428022853836057] < -.004442 margin > 0.004121
+  001 u 4395 [0.0013226608243248222,0.0035932999808607905] > .001322 margin > 0.001001
+  0001 u 2813 [-0.0011591061967461862,-0.00042891028572529755] < -.000428 margin > 0.000107
+  00001 u 1729 [8.5199521943931199e-05,0.00042842504641515678] > .000085 margin > 0.000084
+  00000 u 1830 [-0.00018376199991495021,0.00010706439668788414] > -.000184 margin > 0.000135
+  00000 u 1830 [-0.00018376199991495021,0.00010706439668788414] < .000108 margin > 0.000211
+  PASS
+  seconds 0.966311400057748
+exit 0 expected 0 OK wall seconds 1.01
+$ python -B ../checks/prefix/recompute.py --negative
+  gamma=.028 rule b R=[.19,.32]x[.016,.109] s [1.1586755482954831,1.1586755482954836] hat [0.98605840311034654,0.98605840311035686] chart [0.25007629157050532,0.25007629157050554] [0.039140548272832733,0.039140548272832774] [0.49012246140303123,0.49012246140303239] [8.0278652473580028,8.0278652473580561] [20.02139831564401,20.021398315644099]
+  I=[-.0045,.023] e=.00032 d=.0016 r*=.05
+  models 3432 min slope/node/phase [2.37754210e-01 2.30000000e+01 1.05105621e-05] max remainder 2.173368352091168e-06
+  n cells edges 1 598 18136
+  n cells edges 2 1180 37701
+  n cells edges 4 2012 64449
+  n cells edges 8 3270 105694
+  n cells edges 16 5530 182842
+  n cells edges 32 9092 305382
+  n cells edges 64 16200 550624
+  n cells edges 128 27615 949320
+  x r z [0.22070312499999992,0.26931250000000018] [0.02447499999999999,0.10566250000000006] [-0.0023209982801405964,0.020685166853676665]
+  membership 16132 11483 unresolved 0
+  grid 44x78 steps .003 .0012; Taylor degree 4, sin degree 17 tail 1e-16
+  supplement C2 C3 eps_i -1 +1 (imported)
+  NEGATIVE CONTROL r*=.04
+  0 r 16132 [0.02447499999999999,0.044528125000000029] < .044529 margin > -0.004530
+  Traceback (most recent call last):
+      check('0 r',zero,r,'<','.044529',T)
+      require(ok & (units>0),name+' failed')
+      if not np.all(ok): raise ArithmeticError(msg)
+  ArithmeticError: 0 r failed
+  seconds 0.9361297000432387
+exit 1 expected 1 OK wall seconds 0.99
+ALL STEPS AS EXPECTED

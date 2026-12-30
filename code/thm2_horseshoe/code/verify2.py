@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Horseshoe checks for Lemma 5.2 and the auxiliary gap computation of Remark SM1.8 for the stride map P
+"""Horseshoe checks for Lemma 5.2 and the auxiliary gap computation of Remark SM3.1 for the stride map P
 of the simplest walker (strike convention (b)).  Interval arithmetic: python-flint (Arb); enclosures by rig.py.
 usage: python -B code/verify2.py SETS.json GAMMA RG MODE OUT.jsonl [--procs 12] [--sample K] [--nx0 a,b] [--ny0 a,b] [--maxdepth D] [--maxboxes B]
   MODE = sets : covering relations + cone conditions on N0, N1

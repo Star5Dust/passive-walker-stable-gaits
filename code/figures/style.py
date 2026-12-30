@@ -17,6 +17,9 @@ mpl.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 mpl.rcParams.update({'font.family':'DejaVu Serif','mathtext.fontset':'cm','font.size':9,'legend.fontsize':8,'axes.linewidth':.7,'lines.linewidth':1,'xtick.labelsize':8,'ytick.labelsize':8,'pdf.fonttype':42,'legend.frameon':False,'axes.spines.top':False,'axes.spines.right':False})
+def sans(size,ticks):
+ # Arial for words, Computer Modern for formulas; sizes in pt before scaling in the paper.
+ mpl.rcParams.update({'font.family':'Arial','font.size':size,'legend.fontsize':size,'xtick.labelsize':ticks,'ytick.labelsize':ticks})
 blue,red,green,gray,black='#0072B2','#D55E00','#009E73','#666666','#000000'
 def read(p):
  b=(P/p).read_bytes();return b.decode('utf16' if b.startswith(b'\xff\xfe') else 'utf-8-sig')
@@ -76,28 +79,9 @@ def horse():
  d=json.loads(read(p))
  assert d['ALL_VERIFIED'] and d['rg']>=5e-6
  return dict(source=p,gamma=d['gamma'],radius=5e-6)
-def folds():
- ck='thm4_tangencies/snapshot/code/check.py'
- a,b,c=[re.search("A\\('("+x+")'\\)",read(ck))[1] for x in ('3e-14','2e-12','4e-12')]
- rows=[]
- for n in (1,2):
-  p=f'thm4_tangencies/snapshot/snapshot/logs/fold{n}.npz'
-  z=np.load(P/p);k=int(z['k'])//2
-  rows.append(dict(source=p+' g,x[k//2], thm4_tangencies/snapshot/code/flow.py data; '+ck+' ga,aa,system; supplement',gamma=float(z['g']),node=k-n,center=z['x'][k],gamma_radius=a,theta_radius=b,node_radius=c))
- return rows
 def starts():return json.loads((Path(__file__).resolve().parent/'fig1_start.json').read_text(encoding='utf8'))
-def flips():
- rows=[dict(source='figures/fig1_start.json (numerical)',center=c) for c in starts()['flips']]
- assert len(rows)==4
- nums=[.018287271820,.018292085731] # floating-point continuation
- gs=[float(r['center']) for r in rows]+nums
- gs.append(gs[-1]+(gs[-1]-gs[-2])**2/(2*gs[-2]-gs[-3]-gs[-1]))
- return np.array(gs),dict(flips=rows,numerical_track_16_32_and_geometric_limit=gs[4:],numerical_source='floating-point continuation, periods 16 and 32')
-
-
-
-def groups(f,proved,numerical,cols,centers=(.27,.73),titles=('Proved','Numerical'),size=8):
+def groups(f,proved,numerical,cols,centers=(.27,.73),titles=('Proved','Numerical'),size=8,top=.18):
  for title,items,n,x in zip(titles,(proved,numerical),cols,centers):
   f.legend(handles=items,title=title,title_fontproperties={'size':size,'weight':'bold'},
-           ncol=n,loc='lower center',bbox_to_anchor=(x,.005),columnspacing=.95,
-           handlelength=1.5,handletextpad=.45,labelspacing=.42)
+           ncol=n,loc='upper center',bbox_to_anchor=(x,top),borderaxespad=0,borderpad=.1,columnspacing=.95,
+           handlelength=2,handletextpad=.45,labelspacing=.42)

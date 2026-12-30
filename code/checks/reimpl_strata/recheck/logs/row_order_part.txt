@@ -1,0 +1,2 @@
+rows recomputed bit for bit 215 ; rows compared at the center 10444 levels 7 largest difference 1.3744561044859438e-12
+CPU 8.796875
